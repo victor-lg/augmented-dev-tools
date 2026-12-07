@@ -48,9 +48,11 @@ No hay `.nvmrc` ni `rust-toolchain.toml`: la versión real de Node y de Rust dep
 
 En Linux, la CI instala `libwebkit2gtk-4.1-dev`, `build-essential`, `curl`, `wget`, `file`, `libxdo-dev`, `libssl-dev`, `libayatana-appindicator3-dev` y `librsvg2-dev` — comprobado, `.github/workflows/ci.yml:24-36`. `reqwest` usa `native-tls`, así que en Linux enlaza con OpenSSL (de ahí `libssl-dev`) — comprobado, `src-tauri/Cargo.toml:48`; lo de OpenSSL es hipótesis, por cómo funciona `native-tls` en Linux.
 
+En Windows y macOS, el repo no documenta ninguna dependencia de sistema: `generate-release.yml` solo instala paquetes en Linux (`if: runner.os == 'Linux'`) — comprobado, `.github/workflows/generate-release.yml:92-93`. En Windows y macOS, la release confía en lo que traen los runners de GitHub (WebView2 y las herramientas de compilación de MSVC en Windows; Xcode Command Line Tools en macOS) — hipótesis, por la documentación de requisitos de Tauri. Queda sin documentar para una máquina local.
+
 ### Qué hace `ci.yml`
 
-- Se dispara con `push` y `pull_request` **a `master`** — comprobado, `.github/workflows/ci.yml:3-9`. Este repo trabaja en `main`, así que aunque se activara Actions, **no correría nunca** — comprobado, por la rama por defecto del repo.
+- Se dispara con `push` y `pull_request` **a `master`** — comprobado, `.github/workflows/ci.yml:3-9`. Este repo no tiene rama `master`: solo `main` — comprobado, `git branch -a`. Por eso, aunque se activara Actions, el workflow **no se dispararía nunca** — hipótesis, deducida de lo anterior.
 - En un solo job de Ubuntu: instala las dependencias de sistema, Node 24 y Rust estable; luego `npm ci`, `npm run build`, `cargo build --locked` y `cargo test --locked` — comprobado, `.github/workflows/ci.yml:16-64`.
 - **No corre `ng test`**, ni ningún linter ni comprobación de tipos aparte del build — comprobado, `.github/workflows/ci.yml:52-64`.
 - Las *actions* se fijan por etiqueta mayor (`@v4`, `@v2`, `@stable`), no por SHA — comprobado, `.github/workflows/ci.yml:22`, `.github/workflows/ci.yml:39`, `.github/workflows/ci.yml:45`, `.github/workflows/ci.yml:48`.
@@ -67,7 +69,7 @@ En Linux, la CI instala `libwebkit2gtk-4.1-dev`, `build-essential`, `curl`, `wge
 
 - **Angular:** hay 2 ficheros de test (`img-converter`, con 5 `it`, y `nuget-tree`, con 18) de 52 herramientas — comprobado, `src/app/tools/img-converter/img-converter.component.spec.ts`, `src/app/tools/nuget-tree/nuget-tree.component.spec.ts`. No hay tests de servicios, del catálogo ni de las rutas — comprobado, `find src -name "*.spec.ts"`.
 - **Rust:** hay 4 tests asíncronos, todos en `image.rs` — comprobado, `src-tauri/src/commands/image.rs:172-242`. `crypto.rs`, `dotnet.rs`, `nuget.rs` y `system.rs` no tienen tests — comprobado, ninguno contiene `#[test]` ni `mod tests`.
-- No hay E2E, ni medida de cobertura en la CI, ni herramienta de mutación — comprobado, `package.json:54-75` y `.github/workflows/ci.yml`.
+- No hay E2E, ni medida de cobertura en la CI, ni herramienta de mutación — comprobado, `package.json:54-75` y `.github/workflows/ci.yml`. `karma-coverage` está instalado, así que `ng test --code-coverage` podría medir la cobertura en local — comprobado que está, `package.json:69`; que funcione es hipótesis, porque no se ha ejecutado.
 - El README dice que "cada funcionalidad se ha probado a fondo" — comprobado, `README.md:17`. El repo no lo respalda — comprobado, por lo anterior.
 
 ## 2. Inventario de herramientas
@@ -108,7 +110,7 @@ Las líneas de código son las de los `.ts` sin tests. Que la herramienta use so
 | 23 | `uuid` | Crypto | Web (`uuid.component.ts:10-26`) | `uuid` | no | 207 |
 | 24 | `jwt-builder` | Crypto | Web (HMAC, `jwt-builder.component.ts:286-293`) | — | no | 314 |
 | 25 | `cert-decoder` | Crypto | TS, ASN.1/DER propio (`cert-decoder.component.ts:7-243`) | — | no | 396 |
-| 26 | `img-converter` | Images | Rust (`convert_image`) | `@tauri-apps/plugin-dialog`, `plugin-fs` | **sí** | 631 |
+| 26 | `img-converter` | Images | Rust (`convert_image`) | `@tauri-apps/plugin-dialog`, `plugin-fs` | **sí** | 524 |
 | 27 | `img-resizer` | Images | Rust (`convert_image`) | `@tauri-apps/plugin-dialog`, `plugin-fs` | no | 373 |
 | 28 | `img-cropper` | Images | Web (canvas, `img-cropper.component.ts:321-326`) | — | no | 346 |
 | 29 | `svg-optimizer` | Images | TS | `svgo` (dinámico) | no | 262 |
@@ -128,7 +130,7 @@ Las líneas de código son las de los `.ts` sin tests. Que la herramienta use so
 | 43 | `json-toml` | Data Transform | TS, TOML propio (`json-toml.component.ts:10-57`) | — | no | 236 |
 | 44 | `json-schema` | Data Transform | TS: **genera** un esquema a partir de un JSON, no valida (`json-schema.component.ts:29`) | — | no | 172 |
 | 45 | `dll-inspector` | .NET | Rust (`inspect_dll`) | `@tauri-apps/plugin-dialog` | no | 196 |
-| 46 | `nuget-tree` | .NET | Rust (`nuget_dependency_tree`, red) | — | **sí** | 923 |
+| 46 | `nuget-tree` | .NET | Rust (`nuget_dependency_tree`, red) | — | **sí** | 646 |
 | 47 | `unit-converter` | Utilities | TS | — | no | 135 |
 | 48 | `base-converter` | Utilities | TS | — | no | 164 |
 | 49 | `bitwise` | Utilities | TS | — | no | 467 |
@@ -138,7 +140,7 @@ Las líneas de código son las de los `.ts` sin tests. Que la herramienta use so
 
 La categoría de cada herramienta está comprobada en `src/app/core/tool-catalog.ts:19-112`. La lógica, las librerías y los tests salen de buscar `invoke`, `import ... from` y `*.spec.ts` en cada carpeta — comprobado. Que las herramientas sin librería implementen todo a mano (sin dependencias escondidas en `core/`) es hipótesis: solo se han revisado los `import` de cada componente.
 
-**En total:** 6 herramientas llaman a Rust (`hash`, `bcrypt`, `img-converter`, `img-resizer`, `dll-inspector` y `nuget-tree`), 2 tienen tests, y 12 usan librerías npm de terceros aparte de Tauri y Angular — comprobado, por la tabla.
+**En total:** 6 herramientas llaman a Rust (`hash`, `bcrypt`, `img-converter`, `img-resizer`, `dll-inspector` y `nuget-tree`), 2 tienen tests, y 10 usan librerías npm de terceros aparte de Tauri y Angular (11 paquetes, porque `cron` usa dos) — comprobado, por la tabla.
 
 ## 3. Licencias y código de terceros
 
@@ -160,7 +162,7 @@ Las licencias salen del campo `license` de `package-lock.json` — comprobado.
 | OFL-1.1 | las 7 `@fontsource/*` (fuentes) |
 | **AGPL-3.0-or-later** | **`ua-parser-js` 2.0.10** |
 
-- **`ua-parser-js` es copyleft fuerte.** Se declara como dependencia de ejecución y la importa la herramienta `user-agent` — comprobado, `package.json:50`, `src/app/tools/user-agent/user-agent.component.ts:5`. Va dentro del instalador, así que distribuir la app como MIT con ese paquete exige cumplir la AGPL (entregar el código de la obra combinada) o sustituirlo. La 1.x de `ua-parser-js` era MIT — hipótesis: lo segundo es conocimiento previo, no está en el repo. Además, `@types/ua-parser-js` está en la 0.7, la de la 1.x — comprobado, `package.json:64`.
+- **`ua-parser-js` es copyleft fuerte.** Se declara como dependencia de ejecución y la importa la herramienta `user-agent` — comprobado, `package.json:50`, `src/app/tools/user-agent/user-agent.component.ts:5`. Va dentro del instalador — hipótesis, porque no se ha construido. Si es así, distribuir la app como MIT con ese paquete exigiría cumplir la AGPL (entregar el código de la obra combinada) o sustituirlo — hipótesis: es una lectura de la licencia, no una opinión jurídica. La 1.x de `ua-parser-js` era MIT — hipótesis: lo segundo es conocimiento previo, no está en el repo. Además, `@types/ua-parser-js` está en la 0.7, la de la 1.x — comprobado, `package.json:64`.
 - **Las fuentes OFL-1.1** permiten incluirlas en la app, pero no venderlas sueltas — hipótesis, por el texto de la licencia OFL.
 
 ### Crates de Rust directas
@@ -192,7 +194,7 @@ Ordenada por impacto, de mayor a menor.
 4. **Permisos de `fs` sin ámbito.** Hay `fs:allow-read` y `fs:allow-write` sin `scope` — comprobado, `src-tauri/capabilities/default.json:18-20`. Además, los comandos Rust leen y escriben en cualquier ruta que les mande la interfaz — comprobado, `src-tauri/src/commands/image.rs:29-56`, `src-tauri/src/commands/dotnet.rs:15`, `src-tauri/src/commands/crypto.rs:53`.
 5. **Un "bcrypt" de respaldo que no es bcrypt.** Si el comando Rust falla, la herramienta calcula PBKDF2-SHA256 y lo devuelve con el prefijo `$2b$`, como si fuera bcrypt — comprobado, `src/app/tools/bcrypt/bcrypt.component.ts:140-150`, `src/app/tools/bcrypt/bcrypt.component.ts:173-180`. Ese hash no lo verificaría ninguna librería bcrypt real — hipótesis.
 6. **Updater sin configurar.** `pubkey` vacía y un endpoint `releases.dev-core-tools.app` — comprobado, `src-tauri/tauri.conf.json:63-69`. Sin clave pública, el updater de Tauri no puede verificar las actualizaciones, y ese dominio no está bajo nuestro control — hipótesis. Aparte, la comprobación de versiones en Angular consulta las releases de `bolorundurowb/dev-core-tools`, el repo original y no esta copia — comprobado, `src/app/core/services/update-check.service.ts:6`.
-7. **Posible recursión sin límite en el lector de PE.** A partir del nivel 2, `rt_version_data_rva` se llama a sí misma con `level + 1` sin tope — comprobado, `src-tauri/src/commands/dotnet.rs:128-135`. Una DLL con un directorio de recursos que apunte a sí mismo desbordaría la pila y cerraría la app, agravado por `panic = "abort"` — hipótesis, no se ha probado con un fichero malformado.
+7. **Posible recursión sin límite en el lector de PE.** A partir del nivel 2, `rt_version_data_rva` se llama a sí misma con `level + 1` sin tope — comprobado, `src-tauri/src/commands/dotnet.rs:128-135`. Una DLL con un directorio de recursos que apunte a sí mismo desbordaría la pila y cerraría la app (un desbordamiento de pila aborta el proceso con cualquier estrategia de pánico) — hipótesis, no se ha probado con un fichero malformado.
 8. **`mock-data` y el `jti` de `jwt-builder` usan `Math.random`** — comprobado, `src/app/tools/mock-data/mock-data.component.ts:17-21`, `src/app/tools/jwt-builder/jwt-builder.component.ts:25-30` (este último solo si no hay `crypto.randomUUID`). Para datos de prueba basta; para un `jti` real no — hipótesis.
 
 ### Pruebas y CI
@@ -209,7 +211,7 @@ Ordenada por impacto, de mayor a menor.
 15. **El catálogo, las rutas y las carpetas se mantienen a mano**, en tres sitios — comprobado, ver [architecture.md](architecture.md). Hoy coinciden.
 16. **La i18n traduce el DOM ya pintado**, con un `MutationObserver` y el texto fuente como clave — comprobado, `src/app/core/i18n/i18n-dom.service.ts:23-28`. Cualquier cambio de texto en una plantilla rompe su traducción sin que nada avise — hipótesis.
 17. **Los textos de producto no coinciden entre sí:** el manifiesto dice "30 tools", el README "45+" y el código tiene 52 — comprobado, `src-tauri/Cargo.toml:4`, `src-tauri/tauri.conf.json:47-48`, `README.md:21`. El README cita "Tauri v2.11" cuando la versión es la 2.12 — comprobado, `README.md:56`, `src-tauri/Cargo.toml:21`. La insignia de CI y las releases apuntan al repo original — comprobado, `README.md:11`, `README.md:63`.
-18. **Funcionalidad anunciada que no existe:** el catálogo dice que el formateador XML hace "XPath", pero no hay ninguna evaluación XPath en el componente — comprobado, `src/app/core/tool-catalog.ts:24` y la búsqueda de `xpath`/`evaluate(` en `src/app/tools/xml/`. El catálogo anuncia "SHA-2" en hashes, pero solo hay SHA-256 y SHA-512, sin SHA-384 — comprobado, `src/app/core/tool-catalog.ts:50`, `src-tauri/src/commands/crypto.rs:15-43`.
+18. **Funcionalidad anunciada que no existe:** el catálogo dice que el formateador XML hace "XPath", pero no hay ninguna evaluación XPath en el componente — comprobado, `src/app/core/tool-catalog.ts:24` y la búsqueda de `xpath`/`evaluate(` en `src/app/tools/xml/`. El catálogo anuncia "SHA-2" en hashes, pero solo hay SHA-256 y SHA-512, sin SHA-384 — comprobado, `src/app/core/tool-catalog.ts:50`, `src-tauri/src/commands/crypto.rs:15-43`. El catálogo dice que la herramienta QR hace "Generate and decode QR codes", pero no hay ninguna lectura de QR en el componente — comprobado, `src/app/core/tool-catalog.ts:78` y la búsqueda de `decode`, `scan`, `jsqr` y `BarcodeDetector` en `src/app/tools/qr/qr.component.ts`, sin coincidencias.
 19. **La app no es del todo offline:** el árbol NuGet y la comprobación de actualizaciones salen a la red — comprobado, `src-tauri/src/commands/nuget.rs:483`, `src/app/core/services/update-check.service.ts:69`.
 20. **Dependencias por actualizar:** hay 12 PR de Dependabot abiertos en el repo original (§5). El plugin `process` está en Rust, pero no hay `@tauri-apps/plugin-process` en npm — comprobado, `src-tauri/Cargo.toml:27`, `package.json:31-36`; no se usa desde TS — comprobado, buscando `plugin-process` en `src/`.
 
@@ -251,7 +253,7 @@ Las listas de DevToys y de generador-de-dni.es se han leído de sus webs el 2026
 |---|---|---|
 | Cron Parser | `cron` | ✅ |
 | Date | `unix-time`, `datetime-util` | ✅ |
-| JSON Array to Table / CSV | `csv-json` | 🟡 (convierte CSV↔JSON, sin vista de tabla) — hipótesis |
+| JSON Array to Table / CSV | `csv-json` | 🟡 (convierte CSV↔JSON y CSV→XML, `csv-json.component.ts:84`; sin vista de tabla) — hipótesis |
 | JSON <> YAML | `yaml` | 🟡 (parser YAML propio, ver deuda 13) |
 | Number Base | `base-converter` | ✅ |
 | Base64 Text | `base64` | ✅ |
@@ -260,7 +262,7 @@ Las listas de DevToys y de generador-de-dni.es se han leído de sus webs el 2026
 | GZIP | — | ❌ |
 | HTML | `html-entities` | ✅ |
 | JWT | `jwt`, `jwt-builder` | ✅ |
-| QR Code | `qr` | 🟡 (genera; leer un QR no consta) — hipótesis |
+| QR Code | `qr` | 🟡 genera ✅; leer un QR es **solo de nombre** 🏷️: el catálogo lo anuncia y el componente no lo hace (deuda 18) |
 | URL | `url-encode` | ✅ |
 | JSON formatter | `json` | ✅ |
 | SQL formatter | `sql` | ✅ |
@@ -280,7 +282,7 @@ Las listas de DevToys y de generador-de-dni.es se han leído de sus webs el 2026
 | Analyzer & Utilities | `text-case` | 🟡 (cambio de mayúsculas; sin estadísticas ni ordenar líneas) — hipótesis |
 | Text Comparer | `diff` | ✅ |
 
-**Resultado:** 19 ✅, 6 🟡 y 5 ❌. De los complementos de terceros de DevToys, la app ya tiene **JSON Schema** (aunque solo genera, no valida) y **RSA Generator**.
+**Resultado:** 19 ✅, 6 🟡 (uno de ellos, QR, con una parte solo de nombre) y 5 ❌. De los complementos de terceros de DevToys, la app ya tiene **JSON Schema** (aunque solo genera, no valida) y **RSA Generator**.
 
 ### CyberChef (por categorías; hipótesis)
 
@@ -307,7 +309,8 @@ Las listas de DevToys y de generador-de-dni.es se han leído de sus webs el 2026
 | NIFs europeos, CIF / perfiles de empresa | `mock-data` (nombres de empresa ficticios, `mock-data.component.ts:11`) | ❌: no genera identificadores válidos |
 | Perfiles de personas | `mock-data` | 🟡: nombres, emails y direcciones genéricos, sin documentos españoles — hipótesis sobre el contenido exacto |
 | Contraseñas | `password-gen` | ✅ |
-| IBAN, Tarjetas | — | ❌ |
+| IBAN | — | ❌ |
+| Tarjetas | `mock-data`, campo "Credit Card (masked)" | 🟡: un prefijo y cuatro dígitos al azar con `XXXX` en medio, no un número válido — comprobado, `src/app/tools/mock-data/mock-data.component.ts:33-36`, `src/app/tools/mock-data/mock-data.component.ts:171` |
 | Código LEI, ISIN, CUPS, Referencia catastral | — | ❌ |
 | Códigos QR | `qr` | ✅ |
 | Dirección MAC | — | ❌ |
