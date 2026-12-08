@@ -164,3 +164,21 @@ Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) for set
 ## Licence
 
 Dev Core Tools is released under the MIT licence.
+
+## Cómo se trabaja aquí
+
+Este repo es una copia de [`bolorundurowb/dev-core-tools`](https://github.com/bolorundurowb/dev-core-tools) y sigue un workflow de desarrollo guiado por especificaciones (SDD) con un agente de IA. El estado heredado está en [`docs/analisis-inicial.md`](docs/analisis-inicial.md).
+
+- **Qué se construye:** cada comportamiento está en una spec con criterios de aceptación (AC) numerados, aprobada antes de implementarse (`docs/specs/`).
+- **Cómo se decide:** las decisiones de arquitectura están en ADR (`docs/adr/`).
+- **Cómo se verifica:** cada AC tiene al menos un test que lo cita, y la CI lo comprueba en cada PR.
+- **Quién decide:** el código lo escribe un agente desde una cuenta propia, en un sandbox. Los cambios llegan por PR con revisión independiente de IA. Solo una persona aprueba y fusiona en `main`.
+- **Historial:** un commit por PR (squash), con títulos en [Conventional Commits](https://www.conventionalcommits.org/).
+
+Las reglas para agentes están en [`AGENTS.md`](AGENTS.md).
+
+## Rutas sensibles
+
+Las rutas que hacen R2 un PR, además de las que ya marca el workflow, están en
+[`.github/sdd/rutas-sensibles.txt`](.github/sdd/rutas-sensibles.txt), con su formato al principio.
+Ese fichero está bajo `.github/`: cambiarlo es R2 y lo aprueba la persona.
