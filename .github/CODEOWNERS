@@ -1,0 +1,17 @@
+# Workflow SDD + IA v1.1.
+# Propietario: victor-lg (tu cuenta, nunca la cuenta de máquina del agente).
+# Con "Require review from Code Owners" activo en la regla de `main`, nada
+# llega a `main` sin tu aprobación. La última regla que coincide es la que manda.
+
+*               @victor-lg
+
+# Rutas normativas y de configuración: se listan aparte para que sigan
+# protegidas aunque algún día se delegue la revisión del resto del código.
+/docs/specs/    @victor-lg
+/docs/adr/      @victor-lg
+# Incluye .github/sdd/rutas-sensibles.txt, la lista de rutas sensibles del
+# proyecto (VIC-61): por eso README.md ya no hace falta aquí.
+/.github/       @victor-lg
+/.claude/       @victor-lg
+/AGENTS.md      @victor-lg
+/CLAUDE.md      @victor-lg
