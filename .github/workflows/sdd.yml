@@ -1,0 +1,121 @@
+# Checks SDD del workflow SDD + IA v1.1.
+#
+# El nombre del job ("checks-sdd") es el que se marca como check requerido
+# en la regla de `main` (G5). El agente no puede modificar este fichero:
+# su token no tiene el permiso `workflow` (ADR-0005, caso N5).
+#
+# Los escáneres de seguridad (gitleaks, osv-scanner y Semgrep) van en seguridad.yml.
+# Los tests del stack se añaden en otro workflow cuando el proyecto pasa a la
+# etapa técnica (lo fija el ADR de tecnología) y también se marcan como requeridos.
+
+name: sdd
+
+on:
+  pull_request:
+    branches: [main]
+    # "edited" vuelve a lanzar los checks cuando cambia el título o la
+    # descripción del PR (nivel de riesgo, AC cubiertos o `Fixes`).
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  # Aprobar o retirar una aprobación no lanza este workflow: lo hace sdd-relanzar.yml, que vuelve a
+  # lanzar la última ejecución de `pull_request` de la cabeza (VIC-56, ADR-0009 §3.4). El ruleset
+  # exige en verde la última ejecución de `checks-sdd` de cada evento: con una ejecución propia de
+  # `pull_request_review`, la de `pull_request` se quedaba en rojo tras aprobar y bloqueaba el PR
+  # (prueba en la calculadora, sdd-workflow#72). Así decide un solo evento.
+
+permissions:
+  contents: read
+  # Leer los comentarios del PR, donde van las respuestas de los revisores de G4 (VIC-38).
+  pull-requests: read
+  # Leer la línea de tiempo del PR (`issues/N/timeline`), que es un endpoint de issues (VIC-57).
+  issues: read
+
+# Una por PR. Una ejecución nueva cancela la que siga en curso o en espera. Un relanzamiento (intento 2 o
+# siguientes, de sdd-relanzar.yml o a mano) no cancela la que está en curso: espera a que termine (VIC-56).
+# Si cancelara, el relanzamiento de una ejecución vieja (sdd-relanzar todavía no veía la nueva) tumbaría la
+# más nueva, que es la que toma el ruleset, y el PR quedaría bloqueado con un checks-sdd cancelado
+# (calculadora-discos#87, casos 7 y 10). GitHub deja una sola en espera por grupo: la que entra en espera
+# cancela a la que ya esperaba, sea un relanzamiento o una ejecución nueva. Una ejecución nueva solo espera
+# mientras termina de cancelarse la que estaba en curso; si en ese momento entra un relanzamiento, la cancela
+# y el PR queda bloqueado (nunca abierto) hasta el siguiente evento.
+concurrency:
+  group: sdd-${{ github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
+
+env:
+  # checks.py sale de aquí y compara con esto. Con la ref completa: `origin/main` resolvería
+  # antes una etiqueta llamada así (refs/tags/origin/main), que puede empujar la rama.
+  # Del evento: al volver a lanzar una ejecución (sdd-relanzar.yml), es el mismo que la primera vez.
+  BASE: refs/remotes/origin/${{ github.event.pull_request.base.ref }}
+  # Git no sustituye objetos con refs/replace al leer la historia.
+  GIT_NO_REPLACE_OBJECTS: "1"
+
+jobs:
+  checks-sdd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Fijada por SHA (v7.0.1, 2026-07-17). Para actualizar, cambia SHA y comentario a la vez.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Los checks se ejecutan con la versión de `main`, no con la del PR:
+      # así un PR no puede debilitar sus propios checks.
+      # Fuera de un PR, la base del evento está vacía y BASE se queda en "refs/remotes/origin/".
+      # La rama protegida es `main`: con otra base falla. `branches: [main]` ya lo evita; esto es una
+      # segunda barrera por si el disparador cambia.
+      - name: Tomar los checks de la rama base
+        run: |
+          if [ -z "${BASE#refs/remotes/origin/}" ]; then echo "::error::Sin rama base: sdd.yml solo corre en pull_request"; exit 1; fi
+          if [ "$BASE" != "refs/remotes/origin/main" ]; then echo "::error::La base del PR es ${BASE#refs/remotes/origin/}, no main: checks-sdd solo vale en los PR contra main"; exit 1; fi
+          git rev-parse --verify --quiet "$BASE^{commit}" > /dev/null || { echo "::error::Git no encuentra $BASE"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/sdd"
+          git show "$BASE:.github/sdd/checks.py" > "$RUNNER_TEMP/sdd/checks.py"
+
+      # Las respuestas de los revisores de G4 van en comentarios del PR (VIC-38). Se leen todos;
+      # checks.py, el de main, se queda solo con los de sus cuentas autorizadas. Un comentario
+      # nuevo no lanza este workflow: la reconciliación edita la descripción después (`edited`).
+      - name: Comentarios del PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments?per_page=100" > "$RUNNER_TEMP/sdd/comentarios.json"
+
+      # Las reviews del PR: en R2, checks.py busca la aprobación de la persona sobre la cabeza (VIC-56).
+      # Se leen en cada ejecución, no del evento: por eso basta con volver a lanzarla (sdd-relanzar.yml).
+      - name: Reviews del PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/reviews?per_page=100" > "$RUNNER_TEMP/sdd/reviews.json"
+
+      # La línea de tiempo del PR: checks.py busca en sus eventos `review_dismissed` quién descartó una review
+      # de la persona que pedía cambios (VIC-57). La lista de reviews solo dice DISMISSED, sin quién ni qué era.
+      # Descartar lanza sdd-relanzar.yml, que vuelve a lanzar esta ejecución y la vuelve a leer.
+      # Va después de las reviews, no antes: si el descarte llega entre las dos lecturas, las reviews aún dicen
+      # CHANGES_REQUESTED y checks.py falla. Al revés, verían DISMISSED sin el evento que dice quién fue.
+      - name: Línea de tiempo del PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api --paginate "repos/$REPO/issues/$PR_NUMBER/timeline?per_page=100" > "$RUNNER_TEMP/sdd/linea-de-tiempo.json"
+
+      # La descripción, el título, la rama y el autor del PR entran por variables
+      # de entorno, nunca interpolados en el script (evita inyección de órdenes).
+      # El autor lo pone GitHub: es lo que acota la excepción de Dependabot. La cabeza del
+      # PR sirve para ver sus merges sin el merge efímero que GitHub prueba (HEAD).
+      - name: Specs, mezcla, trazabilidad (G3), riesgo, convenciones y commits
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_COMENTARIOS: ${{ runner.temp }}/sdd/comentarios.json
+          PR_REVIEWS: ${{ runner.temp }}/sdd/reviews.json
+          PR_TIMELINE: ${{ runner.temp }}/sdd/linea-de-tiempo.json
+        run: python3 "$RUNNER_TEMP/sdd/checks.py" --base "$BASE"
