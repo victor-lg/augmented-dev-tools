@@ -28,9 +28,28 @@
 # src/auth/*.ts
 
 # Dev Core Tools (VIC-123, a partir de docs/analisis-inicial.md §4).
-# Configuración de Tauri: la CSP, la ventana y el empaquetado.
-src-tauri/tauri.conf.json
+# Configuración de Tauri: la base y la de cada plataforma, que Tauri fusiona
+# encima (CSP, capabilities en línea, órdenes de compilación), en JSON, JSON5 o TOML
+# (`tauri.*` y `Tauri.*`: la comparación distingue mayúsculas).
+src-tauri/tauri.*
+src-tauri/Tauri.*
 # Permisos de la app sobre el sistema (fs, diálogos, shell…).
 src-tauri/capabilities/
-# Script de compilación de Rust: se ejecuta al compilar.
+# Comandos de Rust expuestos a la interfaz, su registro y el punto de entrada
+# que monta la app: la superficie de IPC.
+src-tauri/src/commands/
+src-tauri/src/lib.rs
+src-tauri/src/main.rs
+# Herramientas que inyectan HTML marcado como seguro (§4, puntos 2 y 3). Mermaid
+# también: solo la protege su `securityLevel: 'strict'`.
+src/app/tools/markdown/
+src/app/tools/svg-optimizer/
+src/app/tools/mermaid/
+# Lo que Cargo ejecuta o elige al compilar y al correr los tests.
 src-tauri/build.rs
+.cargo/
+src-tauri/.cargo/
+rust-toolchain
+rust-toolchain.toml
+src-tauri/rust-toolchain
+src-tauri/rust-toolchain.toml
