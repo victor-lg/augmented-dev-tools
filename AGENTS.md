@@ -34,8 +34,8 @@ Dev Core Tools: app de escritorio con Angular 21 y Tauri 2 (Rust). El estado her
 - **Tests de Angular:** `npm test -- --watch=false --browsers=ChromeHeadless` (Karma + Jasmine). Los ficheros son `*.spec.ts`.
 - **Tests de Rust:** en `src-tauri/`, `cargo test --locked`.
 - **Tests de Rust que citan AC** (ADR-0001): van en `src-tauri/tests/`, como tests de integración contra la API pública de la librería. Los `#[cfg(test)]` dentro del código siguen permitidos, pero `checks.py` no los reconoce: una cita `SPEC-XXX-NNN/AC-NN` en ellos no cuenta para `trazabilidad`.
-- **Umbral de mutación (trinquete):** `thresholds.break` de `stryker.config.json` solo sube. Empezó en 34, la puntuación del código heredado (VIC-130). Cada PR que añada tests lo sube a la puntuación nueva, contando como supervivientes los mutantes por tiempo y redondeada hacia abajo. Ningún PR lo baja. El objetivo es 90.
-- **CI:** `checks-sdd` (`sdd.yml`) y `ci` (`ci.yml`: compila Angular y Rust y corre los dos grupos de tests). `seguridad` y `calidad` aún no están activos: los describe la sección siguiente, pero llegan en otra issue.
+- **Umbral de mutación (trinquete):** `thresholds.break` de `stryker.config.json` solo sube. Empezó en 33: la puntuación del código heredado (VIC-130) redondeada hacia abajo, menos un punto de margen. Cada PR que añada tests lo sube a la puntuación nueva, contando como supervivientes los mutantes por tiempo, redondeada hacia abajo y menos 1. Ningún PR lo baja. El objetivo es 90.
+- **CI:** `checks-sdd` (`sdd.yml`); `ci` (`ci.yml`: compila Angular y Rust y corre los dos grupos de tests); `gitleaks`, `osv-scanner` y `semgrep` (`seguridad.yml`, más `osv-mensual.yml` el día 1 de cada mes); y `mutaciones`, `codigo-sobrante` y `duplicados` (`calidad.yml`). Los dos últimos grupos, activos desde VIC-130 y descritos en la sección siguiente.
 
 ## Lo que ya comprueba una máquina
 
