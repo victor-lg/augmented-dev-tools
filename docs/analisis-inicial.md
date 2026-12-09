@@ -13,7 +13,7 @@ La arquitectura (capas, IPC, catálogo y carga bajo demanda) está en [architect
 
 - La app tiene **52 herramientas**: 46 hechas solo con TypeScript y APIs del navegador, y 6 que llaman a comandos Rust. El catálogo, las rutas y las carpetas coinciden una a una (§2).
 - **Los tests casi no existen y la CI no los corre.** Hay 2 ficheros `.spec.ts` de 52 herramientas y 4 tests en Rust. La CI no lanza `ng test` y solo se dispara en `master`, una rama que este repo no tiene (§1, §4).
-- **Hay un riesgo de licencia que resolver antes de distribuir:** `ua-parser-js` 2.x es **AGPL-3.0-or-later**, en una app que se publica como MIT (§3).
+- **Había un riesgo de licencia que resolver antes de distribuir:** `ua-parser-js` 2.x es **AGPL-3.0-or-later**, en una app que se publica como MIT. Se resolvió en VIC-124, con la 1.x, MIT (§3).
 - **La deuda de seguridad más relevante:** CSP desactivada, HTML de Markdown y SVG inyectado sin sanear, permisos de `fs` sin ámbito, y un "bcrypt" de respaldo que no es bcrypt (§4).
 - **Los 12 PR abiertos del repo original son de Dependabot.** Ninguno añade funcionalidad. Interesan los parches de seguridad de dependencias de desarrollo, y no se deben traer tal cual los saltos de versión mayor (§5).
 
