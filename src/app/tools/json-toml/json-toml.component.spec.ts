@@ -235,4 +235,30 @@ describe('JsonTomlComponent · claves especiales (SPEC-JSONTOML-001)', () => {
       expect(propia(propia(p[0], 'b'), 'polluted')).toBe(true);
     });
   });
+
+  // FR-01 (cualquier tramo del nombre de una tabla) cuando la ruta pasa por una
+  // tabla de array o por una tabla que ya existe: el recorrido sigue al último
+  // elemento o a la tabla existente, y no a lo que hereda un objeto.
+  describe('SPEC-JSONTOML-001/AC-06: rutas que pasan por tablas existentes', () => {
+    it('SPEC-JSONTOML-001/AC-06: [a.__proto__] tras [[a]] va al último elemento', () => {
+      const salida = aJson('toml-json', '[[a]]\nx = 1\n\n[[a]]\nx = 2\n\n[[a]]\nx = 3\n\n[a.__proto__]\npolluted = true\n');
+
+      const a = propia(salida, 'a') as unknown[];
+      expect(a.length).toBe(3);
+      for (const [i, el] of a.slice(0, 2).entries()) {
+        expect(propia(el, 'x')).toBe(i + 1);
+        expect(Object.hasOwn(el as object, '__proto__')).toBeFalse();
+      }
+      expect(propia(a[2], 'x')).toBe(3);
+      expect(propia(propia(a[2], '__proto__'), 'polluted')).toBe(true);
+    });
+
+    it('SPEC-JSONTOML-001/AC-06: [constructor.prototype] tras [constructor] conserva las dos', () => {
+      const salida = aJson('toml-json', '[constructor]\nx = 1\n\n[constructor.prototype]\npolluted = true\n');
+
+      const c = propia(salida, 'constructor');
+      expect(propia(c, 'x')).toBe(1);
+      expect(propia(propia(c, 'prototype'), 'polluted')).toBe(true);
+    });
+  });
 });
