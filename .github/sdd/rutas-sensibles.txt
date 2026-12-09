@@ -57,3 +57,9 @@ src-tauri/rust-toolchain.toml
 # Angular y Karma, que hoy se configura en la sección `test` de angular.json.
 angular.json
 karma.conf.*
+# Lo que decide qué tests compila `ng test`: su `include` (VIC-130, propuesto
+# por el revisor de seguridad en el #2).
+tsconfig.spec.json
+# Las excepciones de osv-scanner, con su caducidad (VIC-130). checks.py ya la
+# marca R2; aquí queda dicho para el proyecto.
+osv-scanner.toml

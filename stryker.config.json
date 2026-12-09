@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "karma",
+  "karma": {
+    "projectType": "angular-cli",
+    "config": {
+      "frameworks": ["jasmine", "@angular-devkit/build-angular"],
+      "plugins": [
+        "karma-jasmine",
+        "karma-chrome-launcher",
+        "@angular-devkit/build-angular/plugins/karma"
+      ],
+      "browsers": ["ChromeHeadless"]
+    }
+  },
+  "coverageAnalysis": "perTest",
+  "mutate": [
+    "src/app/tools/img-converter/img-converter.component.ts",
+    "src/app/tools/nuget-tree/nuget-tree.component.ts",
+    "src/app/tools/user-agent/user-agent.component.ts"
+  ],
+  "thresholds": {
+    "high": 95,
+    "low": 90,
+    "break": 33
+  },
+  "reporters": ["clear-text", "progress", "html", "json"]
+}
