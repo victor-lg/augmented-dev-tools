@@ -38,6 +38,33 @@ const PRESET_UAS: { label: string; ua: string }[] = [
   },
 ];
 
+/**
+ * Traduce el resultado de ua-parser-js 1.x a como lo mostraba la 2.x.
+ *
+ * Existe por VIC-124: la 1.x es MIT y la 2.x es AGPL, y la herramienta no debe
+ * cambiar lo que muestra al pasar de una a otra. Cubre tres diferencias:
+ * - «Mac OS» → «macOS» en el nombre del sistema;
+ * - «Chrome» → «Mobile Chrome» en un móvil Android (no en una tableta), en el
+ *   nombre del navegador;
+ * - el orden de las claves del objeto completo (ua, browser, cpu, device,
+ *   engine, os; y type, model, vendor en device).
+ * Solo traduce nombres y orden: la detección es la de la librería.
+ */
+function normalizeResult(r: UAParser.IResult) {
+  const osName = r.os.name === 'Mac OS' ? 'macOS' : r.os.name;
+  const browserName = r.browser.name === 'Chrome' && r.os.name === 'Android' && r.device.type === 'mobile'
+    ? 'Mobile Chrome'
+    : r.browser.name;
+  return {
+    ua: r.ua,
+    browser: { ...r.browser, name: browserName },
+    cpu: r.cpu,
+    device: { type: r.device.type, model: r.device.model, vendor: r.device.vendor },
+    engine: r.engine,
+    os: { ...r.os, name: osName },
+  };
+}
+
 function browserEmoji(name?: string): string {
   if (!name) return '🌐';
   const n = name.toLowerCase();
@@ -171,8 +198,7 @@ export class UserAgentComponent {
     const ua = this.uaInput.trim();
     if (!ua) { this.cards.set([]); this.jsonResult.set(''); return; }
 
-    const parser = new UAParser(ua);
-    const result = parser.getResult();
+    const result = normalizeResult(new UAParser(ua).getResult());
 
     const cards: UaCard[] = [
       {
