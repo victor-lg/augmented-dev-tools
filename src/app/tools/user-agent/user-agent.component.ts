@@ -44,14 +44,17 @@ const PRESET_UAS: { label: string; ua: string }[] = [
  * Existe por VIC-124: la 1.x es MIT y la 2.x es AGPL, y la herramienta no debe
  * cambiar lo que muestra al pasar de una a otra. Cubre tres diferencias:
  * - «Mac OS» → «macOS» en el nombre del sistema;
- * - «Chrome» → «Mobile Chrome» en Android, en el nombre del navegador;
+ * - «Chrome» → «Mobile Chrome» en un móvil Android (no en una tableta), en el
+ *   nombre del navegador;
  * - el orden de las claves del objeto completo (ua, browser, cpu, device,
  *   engine, os; y type, model, vendor en device).
  * Solo traduce nombres y orden: la detección es la de la librería.
  */
 function normalizeResult(r: UAParser.IResult) {
   const osName = r.os.name === 'Mac OS' ? 'macOS' : r.os.name;
-  const browserName = r.browser.name === 'Chrome' && r.os.name === 'Android' ? 'Mobile Chrome' : r.browser.name;
+  const browserName = r.browser.name === 'Chrome' && r.os.name === 'Android' && r.device.type === 'mobile'
+    ? 'Mobile Chrome'
+    : r.browser.name;
   return {
     ua: r.ua,
     browser: { ...r.browser, name: browserName },
