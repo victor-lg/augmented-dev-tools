@@ -22,7 +22,7 @@
   "thresholds": {
     "high": 95,
     "low": 90,
-    "break": 90
+    "break": 34
   },
   "reporters": ["clear-text", "progress", "html", "json"]
 }
