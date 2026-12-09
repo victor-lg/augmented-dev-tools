@@ -1,7 +1,7 @@
 ---
 id: SPEC-JSONTOML-001
 titulo: Conversión fiel de claves especiales en json-toml
-estado: en-revision
+estado: aprobada
 version: 0.4
 riesgo: R2
 sustituye: null
