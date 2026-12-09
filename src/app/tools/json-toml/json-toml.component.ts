@@ -54,34 +54,39 @@ function jsonToToml(obj: Record<string, TomlValue>, prefix = ''): string {
 }
 
 // ---- TOML -> JSON parser ----
+// La entrada no es confiable: las tablas no tienen prototipo, el recorrido solo
+// sigue claves propias y las claves se crean como propiedades propias, aunque
+// se llamen __proto__, constructor o prototype (SPEC-JSONTOML-001).
+type TomlTable = Record<string, unknown>;
+
+function newTable(): TomlTable {
+  return Object.create(null) as TomlTable;
+}
+
+function ownValue(obj: TomlTable, key: string): unknown {
+  return Object.hasOwn(obj, key) ? obj[key] : undefined;
+}
+
+function setOwn(obj: TomlTable, key: string, val: unknown): void {
+  Object.defineProperty(obj, key, { value: val, writable: true, enumerable: true, configurable: true });
+}
+
 function tomlToJson(text: string): unknown {
   const lines = text.split('\n');
-  const root: Record<string, unknown> = {};
-  let current: Record<string, unknown> = root;
-  let currentPath: string[] = [];
-  let arrayTableCounters: Record<string, number> = {};
+  const root = newTable();
+  let current: TomlTable = root;
 
-  function setPath(obj: Record<string, unknown>, parts: string[], val: unknown): void {
-    let cur: Record<string, unknown> = obj;
-    for (let i = 0; i < parts.length - 1; i++) {
-      if (!(parts[i] in cur)) cur[parts[i]] = {};
-      const next = cur[parts[i]];
-      if (Array.isArray(next)) cur = next[next.length - 1] as Record<string, unknown>;
-      else cur = next as Record<string, unknown>;
-    }
-    cur[parts[parts.length - 1]] = val;
-  }
-
-  function getPath(obj: Record<string, unknown>, parts: string[]): Record<string, unknown> {
-    let cur: Record<string, unknown> = obj;
+  function getPath(obj: TomlTable, parts: string[]): TomlTable {
+    let cur = obj;
     for (const p of parts) {
-      if (Array.isArray(cur[p])) {
-        const arr = cur[p] as Record<string, unknown>[];
-        cur = arr[arr.length - 1];
-      } else {
-        if (!(p in cur)) cur[p] = {};
-        cur = cur[p] as Record<string, unknown>;
+      let next = ownValue(cur, p);
+      if (Array.isArray(next)) {
+        next = next.at(-1);
+      } else if (next === undefined) {
+        next = newTable();
+        setOwn(cur, p, next);
       }
+      cur = next as TomlTable;
     }
     return cur;
   }
@@ -115,23 +120,22 @@ function tomlToJson(text: string): unknown {
     if (line.startsWith('[[') && line.endsWith(']]')) {
       const key = line.slice(2, -2).trim();
       const parts = key.split('.');
-      const topKey = parts[0];
-      if (!(topKey in root)) root[topKey] = [];
-      const arr = root[topKey] as Record<string, unknown>[];
-      const newEntry: Record<string, unknown> = {};
-      arr.push(newEntry);
-      if (parts.length === 1) current = newEntry;
-      else current = getPath(newEntry, parts.slice(1));
-      currentPath = parts;
+      let arr = ownValue(root, parts[0]);
+      if (arr === undefined) {
+        arr = [];
+        setOwn(root, parts[0], arr);
+      }
+      const newEntry = newTable();
+      (arr as TomlTable[]).push(newEntry);
+      current = getPath(newEntry, parts.slice(1));
     } else if (line.startsWith('[') && line.endsWith(']')) {
       const key = line.slice(1, -1).trim();
-      currentPath = key.split('.');
-      current = getPath(root, currentPath);
+      current = getPath(root, key.split('.'));
     } else if (line.includes('=')) {
       const eq = line.indexOf('=');
       const key = line.slice(0, eq).trim();
       const val = line.slice(eq + 1).trim();
-      current[key] = parseValue(val);
+      setOwn(current, key, parseValue(val));
     }
   }
 
