@@ -13,6 +13,9 @@ const COMPARTIDOS: Array<[string, object]> = [
   ['Function.prototype', Function.prototype],
   ['Object', Object],
   ['Function', Function],
+  // Array no lo nombra el AC, pero FR-02 cubre cualquier objeto compartido, y
+  // una ruta que pasa por un array del parser llegaría a él por `constructor`.
+  ['Array', Array],
   ['Object.prototype.toString', Object.prototype.toString],
 ];
 
@@ -263,5 +266,15 @@ describe('JsonTomlComponent · claves especiales (SPEC-JSONTOML-001)', () => {
       expect(propia(c, 'x')).toBe(1);
       expect(propia(propia(c, 'prototype'), 'polluted')).toBe(true);
     });
+  });
+
+  // FR-02 (cualquier entrada): una ruta que pasa por un array de valores llega a
+  // un array normal, con prototipo; seguir `constructor` llevaría a `Array`.
+  it('FR-02: [a.constructor] tras a = [[1]] no altera Array', () => {
+    const r = convertir('toml-json', 'a = [[1]]\n\n[a.constructor]\npolluted = true\n');
+
+    expect(r.cambios).withContext('objetos compartidos alterados').toEqual([]);
+    expect(r.contaminado).toBeFalse();
+    expect(r.error).toBe('');
   });
 });
