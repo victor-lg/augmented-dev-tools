@@ -154,15 +154,14 @@ Las licencias salen del campo `license` de `package-lock.json` — comprobado.
 
 | Licencia | Paquetes |
 |---|---|
-| MIT | `@angular/*` (8), `cron-parser`, `cronstrue`, `js-beautify`, `marked`, `mermaid`, `monaco-editor`, `ngx-monaco-editor-v2`, `qrcode`, `sql-formatter`, `svgo`, `uuid`, `zone.js`; y en desarrollo, toda la cadena de Angular CLI, Karma/Jasmine, `@types/*`, `autoprefixer`, `postcss` y `tailwindcss` |
+| MIT | `@angular/*` (8), `cron-parser`, `cronstrue`, `js-beautify`, `marked`, `mermaid`, `monaco-editor`, `ngx-monaco-editor-v2`, `qrcode`, `sql-formatter`, `svgo`, `ua-parser-js` (1.x, desde VIC-124), `uuid`, `zone.js`; y en desarrollo, toda la cadena de Angular CLI, Karma/Jasmine, `@types/*`, `autoprefixer`, `postcss` y `tailwindcss` |
 | MIT OR Apache-2.0 | `@tauri-apps/api`, `plugin-autostart`, `plugin-dialog`, `plugin-fs`, `plugin-shell`, `plugin-updater`, `@tauri-apps/cli` |
 | Apache-2.0 | `rxjs`, `typescript` (desarrollo) |
 | BSD-3-Clause | `diff` |
 | 0BSD | `tslib` |
 | OFL-1.1 | las 7 `@fontsource/*` (fuentes) |
-| **AGPL-3.0-or-later** | **`ua-parser-js` 2.0.10** |
 
-- **`ua-parser-js` es copyleft fuerte.** Se declara como dependencia de ejecución y la importa la herramienta `user-agent` — comprobado, `package.json:50`, `src/app/tools/user-agent/user-agent.component.ts:5`. Va dentro del instalador — hipótesis, porque no se ha construido. Si es así, distribuir la app como MIT con ese paquete exigiría cumplir la AGPL (entregar el código de la obra combinada) o sustituirlo — hipótesis: es una lectura de la licencia, no una opinión jurídica. La 1.x de `ua-parser-js` era MIT — hipótesis: lo segundo es conocimiento previo, no está en el repo. Además, `@types/ua-parser-js` está en la 0.7, la de la 1.x — comprobado, `package.json:64`.
+- **`ua-parser-js` era copyleft fuerte y se ha sustituido (VIC-124).** La 2.0.10, con licencia AGPL-3.0-or-later, era una dependencia de ejecución de la herramienta `user-agent`. Se ha cambiado por la 1.0.42, con licencia MIT — comprobado, `package.json`, `package-lock.json`. La herramienta normaliza el resultado de la 1.x para mostrar lo mismo que con la 2.x (`normalizeResult` en `src/app/tools/user-agent/user-agent.component.ts`), y lo fija un test de caracterización. Con UA distintos de los de ejemplo, la 1.x puede detectar otra cosa que la 2.x. Ningún paquete de `package-lock.json` declara una licencia AGPL o GPL — comprobado.
 - **Las fuentes OFL-1.1** permiten incluirlas en la app, pero no venderlas sueltas — hipótesis, por el texto de la licencia OFL.
 
 ### Crates de Rust directas
