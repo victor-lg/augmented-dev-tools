@@ -34,4 +34,4 @@ Las 52 herramientas heredadas están inventariadas en [analisis-inicial.md](anal
 ## Restricciones conocidas
 
 - Windows, macOS y Linux, empaquetada con Tauri 2.
-- Licencia MIT heredada, que obliga a conservar el aviso de copyright original. Antes de distribuir hay que resolver el riesgo de licencia de `ua-parser-js` (AGPL-3.0, `docs/analisis-inicial.md` §3).
+- Licencia MIT heredada, que obliga a conservar el aviso de copyright original. El riesgo de licencia de `ua-parser-js` (la 2.x es AGPL-3.0) quedó resuelto en VIC-124 con la 1.x, MIT (`docs/analisis-inicial.md` §3).
