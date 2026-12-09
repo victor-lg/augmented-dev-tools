@@ -1,0 +1,715 @@
+# Excepciones de osv-scanner (VIC-130, decisión de la persona en el PR #7).
+#
+# Avisos heredados del código anterior a la adopción del workflow: cada uno
+# caduca en una fecha, y a partir de ella osv-scanner vuelve a fallar en todos
+# los PR. Los críticos (CVSS 9 o más) caducan el 2027-01-08 (30 días) y el
+# resto el 2027-02-07 (60 días). Se corrigen en VIC-126 (npm, parche y
+# menores) y VIC-147 (crates de Rust y npm con versión mayor o sin arreglo);
+# al corregir uno, su entrada se borra en el mismo PR.
+#
+# La CI usa la versión de `main`, no la del PR. Cambiar este fichero es R2.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: chrono 0.4.45 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0594"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: cookie 0.18.1 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0385"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: ctutils 0.4.2 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0429"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: glib 0.18.5 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0258"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: h2 0.4.15 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0436"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: paste 1.0.15 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: proc-macro-error 1.0.4 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0338"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-proto 0.11.16 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0339"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-proto 0.11.16 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0340"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-proto 0.11.16 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0341"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-proto 0.11.16 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0342"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-proto 0.11.16 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0523"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-proto 0.11.16 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0524"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-proto 0.11.16 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0538"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: quinn-udp 0.5.15 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0486"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: rustix 1.1.4 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0285"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: rustls 0.23.42 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0346"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: rustls 0.23.42 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0348"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: rustls 0.23.42 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0349"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: rustls 0.23.42 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0382"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: rustls-webpki 0.103.13 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0649"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: serde_json 1.0.151 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0650"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: serde_json 1.0.151 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0659"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: serde_json 1.0.151 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0386"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tokio 1.53.1 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0592"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: url 2.5.8 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0383"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: webpki-root-certs 1.0.9 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0367"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0368"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0369"
+ignoreUntil = 2027-01-08T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.1). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0429"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0545"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0548"
+ignoreUntil = 2027-01-08T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.4). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-jpvv-r467-5p4w"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: @hono/node-server 2.1.5 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-qv5m-9pm6-hqp3"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: @hono/node-server 2.1.5 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-22jm-h49p-29qw"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-46jr-4wx8-v453"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-6prh-2h8m-c8cw"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-rvq5-wwqv-78pq"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-27r3-jxmh-p828"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: body-parser 1.20.8, body-parser 2.3.0 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-ghv9-86vm-4v8m"
+ignoreUntil = 2027-01-08T00:00:00Z
+reason = "Heredado: cross-spawn 7.0.6 (npm), crítico (CVSS 9.2). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-m6qr-m48x-3xhh"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: cross-spawn 7.0.6 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-w3gc-668g-rf8f"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: cross-spawn 7.0.6 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-39q2-94rc-95cp"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-55q2-fjhq-7xh7"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-6688-9rhm-gjv2"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-76mc-f452-cxcm"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-c2j3-45gr-mqc4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-c6gr-qvv4-5v3f"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-cg2g-xh64-v4q7"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.4.16 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-cj63-jhhr-wcxv"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-cjmm-f4jc-qw8r"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-cmwh-pvxp-8882"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-crv5-9vww-q3g8"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-gvmj-g25r-r7wr"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-h7mw-gpvr-xq4m"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-h8r8-wccr-v5f2"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-hpcv-96wg-7vj8"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-hrxw-jjj6-2g2j"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-mrv2-3pqr-j5jr"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-qm7q-q8h9-jg8q"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-r47g-fvhr-h676"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-rp9w-3fw7-7cwq"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-v2wj-7wpq-c8vv"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-v9jr-rg53-9pgp"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-vxr8-fq34-vvx9"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-x4vx-rjvf-j5p4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-c8pq-854x-25q2"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: engine.io 6.6.11 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-v775-f652-7rv6"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: engine.io 6.6.11 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-333x-w4r6-6crp"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-w74x-v6f9-j3xg"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-wjr9-j795-jxcr"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-xhq7-xmqj-769h"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-mrwp-f3q8-3g9p"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: follow-redirects 1.16.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: glob 10.5.0, glob 13.0.6 (npm). Se corrige en VIC-126 y VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: glob 10.5.0, glob 13.0.6, glob 7.2.3 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: glob 13.0.6 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-3gg2-335m-rxc6"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-46wx-v44x-9hh2"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-4h7h-rv7c-7m2v"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-4m76-xfj5-7975"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-h7mg-cq63-vhpq"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-hvp5-3mrg-q5hg"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: http-proxy-middleware 2.0.10, http-proxy-middleware 3.0.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-vp89-2qrg-8fwc"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: http-proxy-middleware 2.0.10, http-proxy-middleware 3.0.7 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-rxp7-6hxx-x8q5"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: ip-address 10.7.3 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-238p-pmpm-9mq7"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: katex 0.16.47 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-587h-7wmj-h5pm"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: launch-editor 2.14.1, vite 7.3.6 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-698v-4r3x-3vcv"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: launch-editor 2.14.1, vite 7.3.6 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-r825-w8mm-5pxw"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: launch-editor 2.14.1, vite 7.3.6 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: minimatch 10.2.6, minimatch 9.0.9 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: minimatch 10.2.6, minimatch 9.0.9 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-67c8-pqhq-4rmx"
+ignoreUntil = 2027-01-08T00:00:00Z
+reason = "Heredado: piscina 5.2.0 (npm), crítico (CVSS 9.2). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-rj75-hqrm-r3gf"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: postcss-selector-parser 6.1.4 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-6pq8-jhm2-2vcw"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: qs 6.16.0 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-m5mm-p8h7-m29v"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: serialize-javascript 7.1.2 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-25mm-r35j-6hgm"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-343g-5v7x-x325"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-3wwj-8j6r-q339"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-4pf9-5fpx-xmr6"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-5qxq-cgm8-6j7r"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-6wwr-g865-f46r"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-72fp-85cc-g945"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-7c32-79xj-j3jp"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-9239-v992-p74f"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-98v3-7xjr-fg83"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-9hmx-4f52-v64x"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-ffhw-4r4q-5cwv"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-gvrf-jx37-rjv5"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-hqgx-p3r3-2cfg"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-jmj2-9c5q-vw73"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-mhqm-9wj8-w7r4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-mpg7-vg3p-wc3m"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-p96f-8xj2-g85p"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-ph3c-p786-j4rp"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-qv2w-fc3h-pm27"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-rgjp-p5j7-w36x"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-wpwg-r92p-fjjh"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-xm6h-2993-3ch9"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-6jpm-p5cq-9q44"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: terser 5.46.0 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-2m5v-pch6-74hx"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-4qv8-2p9j-2685"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-4w7w-5xrc-9h26"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-55wc-3pg8-jfw6"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-9fm3-97px-rjf6"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-f72v-6w45-q472"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-qrxm-fqhp-jwvm"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-xjj6-f33q-929c"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-w5hq-g745-h8pq"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: uuid 8.3.2 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-9jrq-w75r-8gcw"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: vite 7.3.6 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-rq7h-c2jc-7f22"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: vite 7.3.6 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-g84c-rxfj-3j2c"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: webpack-dev-middleware 7.4.5 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-7487-9gcw-9w8w"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-9g4r-f5gq-qjrr"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-c4gv-fww2-jp3r"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-j7r2-xppq-m353"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-mxfr-rg9v-vp3c"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-pgmr-8h6h-x8vv"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-v36f-rjg3-3v46"
+ignoreUntil = 2027-01-08T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm), crítico (CVSS 9.1). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-v674-7268-hvqh"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-37g9-w4hg-h9qr"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: ws 8.21.3 (npm). Se corrige en VIC-126."
+
+[[IgnoredVulns]]
+id = "GHSA-mrhx-c7xc-m3w5"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: zod 4.3.6 (npm). Se corrige en VIC-126."
