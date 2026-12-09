@@ -167,28 +167,30 @@ describe('JsonTomlComponent · claves especiales (SPEC-JSONTOML-001)', () => {
   });
 
   describe('SPEC-JSONTOML-001/AC-03: ninguna conversión altera objetos compartidos', () => {
-    const casos: Array<[string, Sentido, string]> = [
-      ['entrada de AC-01', 'toml-json', TOML_AC01],
-      ['entrada de AC-02', 'json-toml', JSON_AC02],
-      ['entrada de AC-04', 'toml-json', TOML_AC04],
-      ['entrada de AC-05', 'json-toml', JSON_AC05],
-      ['[[__proto__]]', 'toml-json', '[[__proto__]]\npolluted = true\n'],
-      ['[[constructor]]', 'toml-json', '[[constructor]]\npolluted = true\n'],
-      ['[constructor]', 'toml-json', '[constructor]\npolluted = true\n'],
-      ['[constructor.constructor]', 'toml-json', '[constructor.constructor]\npolluted = true\n'],
-      ['[x.__proto__]', 'toml-json', '[x.__proto__]\npolluted = true\n'],
-      ['[[x.__proto__]]', 'toml-json', '[[x.__proto__]]\npolluted = true\n'],
-      ['[[__proto__.b]]', 'toml-json', '[[__proto__.b]]\npolluted = true\n'],
-      ['[toString]', 'toml-json', '[toString]\npolluted = true\n'],
+    // El cuarto elemento dice si el AC admite que la conversión termine con
+    // error: solo en [toString], porque FR-01 no dice cómo se convierte.
+    const casos: Array<[string, Sentido, string, boolean]> = [
+      ['entrada de AC-01', 'toml-json', TOML_AC01, false],
+      ['entrada de AC-02', 'json-toml', JSON_AC02, false],
+      ['entrada de AC-04', 'toml-json', TOML_AC04, false],
+      ['entrada de AC-05', 'json-toml', JSON_AC05, false],
+      ['[[__proto__]]', 'toml-json', '[[__proto__]]\npolluted = true\n', false],
+      ['[[constructor]]', 'toml-json', '[[constructor]]\npolluted = true\n', false],
+      ['[constructor]', 'toml-json', '[constructor]\npolluted = true\n', false],
+      ['[constructor.constructor]', 'toml-json', '[constructor.constructor]\npolluted = true\n', false],
+      ['[x.__proto__]', 'toml-json', '[x.__proto__]\npolluted = true\n', false],
+      ['[[x.__proto__]]', 'toml-json', '[[x.__proto__]]\npolluted = true\n', false],
+      ['[[__proto__.b]]', 'toml-json', '[[__proto__.b]]\npolluted = true\n', false],
+      ['[toString]', 'toml-json', '[toString]\npolluted = true\n', true],
     ];
 
-    for (const [nombre, sentido, entrada] of casos) {
+    for (const [nombre, sentido, entrada, admiteError] of casos) {
       it(`SPEC-JSONTOML-001/AC-03: ${nombre}`, () => {
         const r = convertir(sentido, entrada);
 
         expect(r.cambios).withContext('objetos compartidos alterados').toEqual([]);
         expect(r.contaminado).withContext('({}).polluted o ([]).polluted definidos').toBeFalse();
-        if (nombre !== '[toString]') {
+        if (!admiteError) {
           expect(r.error).withContext('la conversión termina con error').toBe('');
         }
       });
@@ -238,9 +240,10 @@ describe('JsonTomlComponent · claves especiales (SPEC-JSONTOML-001)', () => {
 
   // FR-01 (cualquier tramo del nombre de una tabla) cuando la ruta pasa por una
   // tabla de array o por una tabla que ya existe: el recorrido sigue al último
-  // elemento o a la tabla existente, y no a lo que hereda un objeto.
-  describe('SPEC-JSONTOML-001/AC-06: rutas que pasan por tablas existentes', () => {
-    it('SPEC-JSONTOML-001/AC-06: [a.__proto__] tras [[a]] va al último elemento', () => {
+  // elemento o a la tabla existente, y no a lo que hereda un objeto. Ningún AC
+  // recoge estas entradas: cubren FR-01, no AC-06.
+  describe('FR-01: rutas que pasan por tablas existentes', () => {
+    it('FR-01: [a.__proto__] tras [[a]] va al último elemento', () => {
       const salida = aJson('toml-json', '[[a]]\nx = 1\n\n[[a]]\nx = 2\n\n[[a]]\nx = 3\n\n[a.__proto__]\npolluted = true\n');
 
       const a = propia(salida, 'a') as unknown[];
@@ -253,7 +256,7 @@ describe('JsonTomlComponent · claves especiales (SPEC-JSONTOML-001)', () => {
       expect(propia(propia(a[2], '__proto__'), 'polluted')).toBe(true);
     });
 
-    it('SPEC-JSONTOML-001/AC-06: [constructor.prototype] tras [constructor] conserva las dos', () => {
+    it('FR-01: [constructor.prototype] tras [constructor] conserva las dos', () => {
       const salida = aJson('toml-json', '[constructor]\nx = 1\n\n[constructor.prototype]\npolluted = true\n');
 
       const c = propia(salida, 'constructor');
