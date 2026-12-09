@@ -26,7 +26,7 @@ Pendiente del descubrimiento.
 
 ## Capacidades
 
-Las 52 herramientas heredadas están inventariadas en `docs/analisis-inicial.md` §2. Ninguna tiene spec todavía.
+Las 52 herramientas heredadas están inventariadas en [analisis-inicial.md](analisis-inicial.md) §2. Ninguna tiene spec todavía.
 
 - Herramientas heredadas — pendiente
 - Herramientas nuevas — pendiente
