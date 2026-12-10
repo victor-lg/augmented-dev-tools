@@ -1,6 +1,6 @@
 ---
 id: SPEC-JSONTOML-001
-titulo: Conversión fiel de claves especiales en json-toml
+titulo: Conversión fiel de claves especiales o con cualquier carácter en json-toml
 estado: en-revision
 version: 0.5
 riesgo: R2
@@ -9,7 +9,7 @@ adr: []
 transversales: []
 ---
 
-# SPEC-JSONTOML-001 — Conversión fiel de claves especiales en json-toml
+# SPEC-JSONTOML-001 — Conversión fiel de claves especiales o con cualquier carácter en json-toml
 
 ## 1. Objetivo
 
@@ -77,9 +77,10 @@ La persona que usa la herramienta y pega un texto JSON o TOML, que puede venir d
   cuando se convierte, la conversión termina sin error y la salida JSON, leída con `JSON.parse`, contiene las claves propias (según `Object.hasOwn`) `__proto__` con `1`, `constructor` con `[1, 2]`, `prototype` con `[{"x": 1}, {"x": 2}]` y `t` con la clave propia `__proto__` con `[1]`.
 - **AC-05 → FR-01:** Dado el sentido JSON → TOML y la entrada `{"__proto__": 1, "constructor": [1, 2], "prototype": [{"x": 1}, {"__proto__": 2}]}`, cuando se convierte, la salida TOML contiene las líneas `__proto__ = 1` y `constructor = [1, 2]`, y dos tablas `[[prototype]]`, la primera con `x = 1` y la segunda con `__proto__ = 2`.
 - **AC-06 → FR-01:** Dado el sentido TOML → JSON y, una a una, las entradas `[x.__proto__]`, `[[x.__proto__]]` y `[[__proto__.b]]`, cada una con `polluted = true` debajo, cuando se convierte cada una, la conversión termina sin error y la salida JSON, leída con `JSON.parse`, tiene como claves propias (según `Object.hasOwn`), respectivamente: `x` con la clave `__proto__` y dentro `polluted: true`; `x` con un array de un elemento que tiene la clave `__proto__` y dentro `polluted: true`; y `__proto__` con un array de un elemento que tiene la clave `b` y dentro `polluted: true`.
-- **AC-07 → FR-03:** Dado el sentido JSON → TOML y, una a una, las entradas `{"K": {"v": "a.b"}}` con `K` igual a cada una de las claves `(`, `)`, `[`, `]`, `{`, `}`, `*`, `+`, `?`, `\` (en el JSON, `"\\"`), `.`, `|`, `^`, `$` y `(a+)+b`, cuando se convierte cada una, la conversión termina sin error y las líneas no vacías de la salida son exactamente, en este orden, `[K]` y `v = "a.b"`.
+- **AC-07 → FR-03:** Dado el sentido JSON → TOML y, una a una, las entradas `{"K": {"v": "a.b"}}` con `K` igual a cada una de las claves `(`, `)`, `[`, `]`, `{`, `}`, `*`, `+`, `?`, `\` (en el JSON, `"\\"`), `.`, `|`, `^`, `$`, `$&`, `$1`, `#`, `=`, `"` (en el JSON, `"\""`), `a b` (con un espacio) y `(a+)+b`, cuando se convierte cada una, la conversión termina sin error y las líneas no vacías de la salida son exactamente, en este orden, `[K]` y `v = "a.b"`.
 - **AC-08 → FR-03:** Dado el sentido JSON → TOML y la entrada `{"(x": 1, "t": {"[t.v": 1}, "[y": [{"v": 1}]}`, cuando se convierte, la conversión termina sin error y las líneas no vacías de la salida son exactamente, en este orden, `(x = 1`, `[t]`, `[t.v = 1`, `[[[y]]` y `v = 1`.
 - **AC-09 → NFR-01:** Dado el sentido JSON → TOML y la entrada `{"(a+)+b": {"[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!": 1}}` (la clave de dentro es `[`, 40 letras `a` y `!`), cuando se convierte, la conversión termina sin error en menos de 1 segundo y las líneas no vacías de la salida son exactamente, en este orden, `[(a+)+b]` y `[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa! = 1`.
+- **AC-10 → NFR-01:** Dado el sentido JSON → TOML y la entrada `{"a": {"(a+)+b": {"[a.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!": 1}}}` (una tabla anidada, fuera de FR-03; la clave más interna es `[a.`, 40 letras `a` y `!`), cuando se convierte, la conversión termina sin error en menos de 1 segundo. Este AC no dice nada de la salida, que depende del fallo de las tablas de más de un nivel (§2).
 
 ## 6. Casos límite, errores y decisiones pendientes
 
@@ -89,12 +90,12 @@ La persona que usa la herramienta y pega un texto JSON o TOML, que puede venir d
   - Rutas encadenadas (`[constructor.prototype]`, `[x.__proto__]`): cada tramo es una clave propia (AC-01, AC-03).
   - Claves con metacaracteres de expresión regular como nombre de tabla (`(`, `[`, `|`…): se convierten sin error y sin cambiar las líneas de dentro (AC-07).
   - Una clave dentro de una tabla cuyo nombre empieza por `[` y el nombre de la tabla (`{"t": {"[t.v": 1}}`): se escribe tal cual, sin recortarla (AC-08).
-  - Claves pensadas para el retroceso catastrófico de una expresión regular: la conversión termina en tiempo acotado (AC-09).
+  - Claves pensadas para el retroceso catastrófico de una expresión regular: la conversión termina en tiempo acotado, también en una tabla anidada, fuera de FR-03 (AC-09, AC-10).
 - **Decisiones pendientes:** ninguna. La persona decidió que las tres claves se conservan y no se rechazan (comentario en VIC-146). Las claves con cualquier carácter se escriben sin comillas, como hoy, porque el formato de la salida queda fuera (§2).
 
 ## 10. Requisitos no funcionales
 
-- **NFR-01:** En el sentido JSON → TOML, una entrada de hasta 1 KB se convierte en menos de 1 segundo, sean cuales sean los nombres de sus claves.
+- **NFR-01:** En el sentido JSON → TOML, una entrada de hasta 1 KB se convierte en menos de 1 segundo, sean cuales sean los nombres de sus claves y su posición, también en las tablas anidadas que FR-03 excluye.
 
 ## 12. Supuestos y riesgos
 
@@ -103,4 +104,4 @@ La persona que usa la herramienta y pega un texto JSON o TOML, que puede venir d
 ## 13. Entregas
 
 - VIC-146: conversión fiel de las claves especiales sin alterar objetos compartidos, con el test en rojo antes del arreglo (AC-01, AC-02, AC-03, AC-04, AC-05, AC-06)
-- VIC-150: claves con cualquier carácter en JSON → TOML, sin error y en tiempo acotado, con el test en rojo antes del arreglo (AC-07, AC-08, AC-09)
+- VIC-150: claves con cualquier carácter en JSON → TOML, sin error y en tiempo acotado, con el test en rojo antes del arreglo (AC-07, AC-08, AC-09, AC-10)
