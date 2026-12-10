@@ -305,11 +305,6 @@ ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-3g3m-2fjr-6pw4"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: glob 10.5.0, glob 13.0.6 (npm). Se corrige en VIC-126 y VIC-147."
-
-[[IgnoredVulns]]
 id = "GHSA-c6wh-w8c3-cv3g"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: glob 10.5.0, glob 13.0.6, glob 7.2.3 (npm). Se corrige en VIC-147."

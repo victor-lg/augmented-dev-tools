@@ -37,7 +37,7 @@
     "cron-parser": "^5.5.0",
     "cronstrue": "^3.14.0",
     "diff": "^9.0.0",
-    "js-beautify": "^1.15.4",
+    "js-beautify": "^2.0.3",
     "marked": "^18.0.4",
     "mermaid": "^11.16.0",
     "monaco-editor": "^0.55.1",
