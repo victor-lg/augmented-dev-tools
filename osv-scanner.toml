@@ -190,11 +190,6 @@ ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-x4vx-rjvf-j5p4"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147."
-
-[[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: glob 10.5.0, glob 13.0.6 (npm). Se corrige en VIC-126 y VIC-147."
