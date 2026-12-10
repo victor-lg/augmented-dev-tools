@@ -3,7 +3,9 @@ import { FormsModule } from '@angular/forms';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
 import { CodeEditorComponent } from '../../core/components/code-editor/code-editor.component';
-import { js as beautifyJs, css as beautifyCss, html as beautifyHtml } from 'js-beautify';
+// La entrada interna y no `js-beautify`: su `js/index.js` es UMD y, con el
+// `define.amd` global que deja el cargador de Monaco, exporta un objeto vacío.
+import { js as beautifyJs, css as beautifyCss, html as beautifyHtml } from 'js-beautify/js/src/index';
 
 type BeautifyMode = 'js' | 'css' | 'html';
 
