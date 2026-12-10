@@ -278,3 +278,130 @@ describe('JsonTomlComponent · claves especiales (SPEC-JSONTOML-001)', () => {
     expect(r.error).toBe('');
   });
 });
+
+// SPEC-JSONTOML-001 (VIC-150): en JSON → TOML, una clave con cualquier
+// carácter se escribe como clave TOML válida, sin error ni cuelgue, o da un
+// error claro si TOML no puede representarla.
+
+// Las líneas no vacías de la salida, en orden.
+function lineas(toml: string): string[] {
+  return toml.split('\n').filter(l => l !== '');
+}
+
+// Convierte de JSON a TOML y devuelve el resultado y lo que tardó, en ms.
+function cronometrar(entrada: string): Resultado & { ms: number } {
+  const inicio = performance.now();
+  const r = convertir('json-toml', entrada);
+  return { ...r, ms: performance.now() - inicio };
+}
+
+const CUARENTA_A = 'a'.repeat(40);
+
+describe('JsonTomlComponent · claves con cualquier carácter (SPEC-JSONTOML-001)', () => {
+  describe('SPEC-JSONTOML-001/AC-07: la cabecera de una tabla con cada clave', () => {
+    // [clave tal como va en el texto JSON, cabecera esperada según AC-07]
+    const comoCadena = ['(', ')', '[', ']', '{', '}', '*', '+', '?', '.', '|', '^', '$', '$&', '$1', '#', '=', 'a b', 'a.b', 'ñ', '(a+)+b']
+      .map(k => [`"${k}"`, `["${k}"]`]);
+    const casos: string[][] = [
+      ...comoCadena,
+      [String.raw`"\ud83d\ude00"`, '["😀"]'],
+      [String.raw`"\\"`, String.raw`["\\"]`],
+      [String.raw`"\""`, String.raw`["\""]`],
+      ['""', '[""]'],
+      [String.raw`"a\nb"`, String.raw`["a\nb"]`],
+      [String.raw`"a\tb"`, String.raw`["a\tb"]`],
+      [String.raw`"a\rb"`, String.raw`["a\rb"]`],
+      [String.raw`"a\bb"`, String.raw`["a\bb"]`],
+      [String.raw`"a\fb"`, String.raw`["a\fb"]`],
+      [String.raw`"\u0001"`, String.raw`["\u0001"]`],
+      [String.raw`"\u007f"`, String.raw`["\u007F"]`],
+      ['"abc"', '[abc]'],
+      ['"A-Z_09"', '[A-Z_09]'],
+      ['"-"', '[-]'],
+    ];
+
+    for (const [clave, cabecera] of casos) {
+      it(`SPEC-JSONTOML-001/AC-07: ${clave} → ${cabecera}`, () => {
+        const r = convertir('json-toml', `{${clave}: {"v": "a.b"}}`);
+
+        expect(r.error).toBe('');
+        expect(lineas(r.salida)).toEqual([cabecera, 'v = "a.b"']);
+      });
+    }
+  });
+
+  describe('SPEC-JSONTOML-001/AC-08: claves en la raíz, en tablas y en tablas de array', () => {
+    const casos: Array<[string, string[]]> = [
+      ['{"(x": 1, "t": {"[t.v": 1}, "a.b": {"c": 2}, "[y": [{"e f": 1}]}',
+        ['"(x" = 1', '[t]', '"[t.v" = 1', '["a.b"]', 'c = 2', '[["[y"]]', '"e f" = 1']],
+      ['{"": {"y": [{"v": 1}]}}', ['[""]', '[["".y]]', 'v = 1']],
+      ['{"a b": {"c.d": [{"v": 1}]}}', ['["a b"]', '[["a b"."c.d"]]', 'v = 1']],
+    ];
+
+    for (const [entrada, esperadas] of casos) {
+      it(`SPEC-JSONTOML-001/AC-08: ${entrada}`, () => {
+        const r = convertir('json-toml', entrada);
+
+        expect(r.error).toBe('');
+        expect(lineas(r.salida)).toEqual(esperadas);
+      });
+    }
+  });
+
+  it('SPEC-JSONTOML-001/AC-09: una clave pensada para el retroceso catastrófico termina en menos de 1 s', () => {
+    const r = cronometrar(`{"(a+)+b": {"[${CUARENTA_A}!": 1}}`);
+
+    expect(r.error).toBe('');
+    expect(r.ms).toBeLessThan(1000);
+    expect(lineas(r.salida)).toEqual(['["(a+)+b"]', `"[${CUARENTA_A}!" = 1`]);
+  });
+
+  it('SPEC-JSONTOML-001/AC-10: también en una tabla anidada, fuera de FR-03', () => {
+    const r = cronometrar(`{"a": {"(a+)+b": {"[a.${CUARENTA_A}!": 1}}}`);
+
+    expect(r.error).toBe('');
+    expect(r.ms).toBeLessThan(1000);
+  });
+
+  describe('SPEC-JSONTOML-001/AC-11: una clave con un sustituto UTF-16 suelto da un error que la nombra', () => {
+    // [entrada JSON, la clave escrita como cadena JSON]
+    const casos: Array<[string, string]> = [
+      [String.raw`{"a\ud800b": 1}`, String.raw`"a\ud800b"`],
+      [String.raw`{"[y": [{"\udc00": 1}]}`, String.raw`"\udc00"`],
+      [String.raw`{"t": {"u": {"\ud800x": 1}}}`, String.raw`"\ud800x"`],
+    ];
+
+    for (const [entrada, clave] of casos) {
+      it(`SPEC-JSONTOML-001/AC-11: ${entrada}`, () => {
+        const r = convertir('json-toml', entrada);
+
+        expect(r.salida).toBe('');
+        expect(r.error).toContain('TOML');
+        expect(r.error).toContain(clave);
+      });
+    }
+  });
+
+  // Caracterización, sin AC: el fallo de las tablas de más de un nivel es de
+  // VIC-151 y queda fuera de la spec (§2). Este PR no debe cambiarlo.
+  describe('tablas de más de un nivel: la salida de main no cambia (VIC-151)', () => {
+    const casos: Array<[string, string[]]> = [
+      ['{"a": {"b": {"c": 1}}}', ['[a]', '[b]', 'c = 1']],
+      ['{"a": {"b": {"c": {"d": 1}}}}', ['[a]', '[b]', '[c]', 'd = 1']],
+      ['{"t": {"arr": [{"o": {"x": 1}}]}}', ['[t]', '[[t.arr]]', '[arr.o]', 'x = 1']],
+      ['{"arr": [{"o": {"x": 1, "p": {"y": 2}}}]}', ['[[arr]]', '[arr.o]', 'x = 1', '[p]', 'y = 2']],
+      ['{"a": {"b": {"c": [{"x": 1}]}}}', ['[a]', '[b]', '[[a.b.c]]', 'x = 1']],
+      ['{"c": {"x": {"c": {"y": 1}}}}', ['[c]', '[x]', '[c]', 'y = 1']],
+      ['{"a": {"b": {"c": [{"o": {"x": 1}}]}}}', ['[a]', '[b]', '[[a.b.c]]', '[c.o]', 'x = 1']],
+    ];
+
+    for (const [entrada, esperadas] of casos) {
+      it(entrada, () => {
+        const r = convertir('json-toml', entrada);
+
+        expect(r.error).toBe('');
+        expect(lineas(r.salida)).toEqual(esperadas);
+      });
+    }
+  });
+});
