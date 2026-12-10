@@ -175,209 +175,134 @@ ignoreUntil = 2027-01-08T00:00:00Z
 reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.4). Se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-jpvv-r467-5p4w"
+id = "GHSA-2xp8-p559-r942"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: @hono/node-server 2.1.5 (npm). Se corrige en VIC-126."
+reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-qv5m-9pm6-hqp3"
+id = "GHSA-4x64-245j-54h4"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: @hono/node-server 2.1.5 (npm). Se corrige en VIC-126."
+reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-22jm-h49p-29qw"
+id = "GHSA-9j36-46c5-8qff"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-46jr-4wx8-v453"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-6prh-2h8m-c8cw"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-rvq5-wwqv-78pq"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: @modelcontextprotocol/sdk 1.31.0 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-27r3-jxmh-p828"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: body-parser 1.20.8, body-parser 2.3.0 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-ghv9-86vm-4v8m"
-ignoreUntil = 2027-01-08T00:00:00Z
-reason = "Heredado: cross-spawn 7.0.6 (npm), crítico (CVSS 9.2). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-m6qr-m48x-3xhh"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: cross-spawn 7.0.6 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-w3gc-668g-rf8f"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: cross-spawn 7.0.6 (npm). Se corrige en VIC-126."
+reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-39q2-94rc-95cp"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-55q2-fjhq-7xh7"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-6688-9rhm-gjv2"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-76mc-f452-cxcm"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-c2j3-45gr-mqc4"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-c6gr-qvv4-5v3f"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-cg2g-xh64-v4q7"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.4.16 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-cj63-jhhr-wcxv"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-cjmm-f4jc-qw8r"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-cmwh-pvxp-8882"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-crv5-9vww-q3g8"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-gvmj-g25r-r7wr"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-h7mw-gpvr-xq4m"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-h8r8-wccr-v5f2"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-hpcv-96wg-7vj8"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-hrxw-jjj6-2g2j"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-mrv2-3pqr-j5jr"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-qm7q-q8h9-jg8q"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-r47g-fvhr-h676"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-rp9w-3fw7-7cwq"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-v2wj-7wpq-c8vv"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-v9jr-rg53-9pgp"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-vxr8-fq34-vvx9"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-x4vx-rjvf-j5p4"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147."
-
-[[IgnoredVulns]]
-id = "GHSA-c8pq-854x-25q2"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: engine.io 6.6.11 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-v775-f652-7rv6"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: engine.io 6.6.11 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-333x-w4r6-6crp"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-w74x-v6f9-j3xg"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-wjr9-j795-jxcr"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-xhq7-xmqj-769h"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: fast-uri 3.1.8 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-mrwp-f3q8-3g9p"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: follow-redirects 1.16.1 (npm). Se corrige en VIC-126."
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
@@ -395,64 +320,9 @@ ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: glob 13.0.6 (npm). Se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-3gg2-335m-rxc6"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-46wx-v44x-9hh2"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-4h7h-rv7c-7m2v"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-4m76-xfj5-7975"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-h7mg-cq63-vhpq"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: hono 4.13.13 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-hvp5-3mrg-q5hg"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: http-proxy-middleware 2.0.10, http-proxy-middleware 3.0.7 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-vp89-2qrg-8fwc"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: http-proxy-middleware 2.0.10, http-proxy-middleware 3.0.7 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-rxp7-6hxx-x8q5"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: ip-address 10.7.3 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
 id = "GHSA-238p-pmpm-9mq7"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: katex 0.16.47 (npm). Se corrige en VIC-147."
-
-[[IgnoredVulns]]
-id = "GHSA-587h-7wmj-h5pm"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: launch-editor 2.14.1, vite 7.3.6 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-698v-4r3x-3vcv"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: launch-editor 2.14.1, vite 7.3.6 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-r825-w8mm-5pxw"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: launch-editor 2.14.1, vite 7.3.6 (npm). Se corrige en VIC-126."
 
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
@@ -463,26 +333,6 @@ reason = "Heredado: minimatch 10.2.6, minimatch 9.0.9 (npm). Se corrige en VIC-1
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: minimatch 10.2.6, minimatch 9.0.9 (npm). Se corrige en VIC-147."
-
-[[IgnoredVulns]]
-id = "GHSA-67c8-pqhq-4rmx"
-ignoreUntil = 2027-01-08T00:00:00Z
-reason = "Heredado: piscina 5.2.0 (npm), crítico (CVSS 9.2). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-rj75-hqrm-r3gf"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: postcss-selector-parser 6.1.4 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-6pq8-jhm2-2vcw"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: qs 6.16.0 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-m5mm-p8h7-m29v"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: serialize-javascript 7.1.2 (npm). Se corrige en VIC-126."
 
 [[IgnoredVulns]]
 id = "GHSA-25mm-r35j-6hgm"
@@ -575,11 +425,6 @@ ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-ph3c-p786-j4rp"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
 id = "GHSA-qv2w-fc3h-pm27"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
@@ -600,69 +445,9 @@ ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: tar 7.5.22 (npm). Se corrige en VIC-147."
 
 [[IgnoredVulns]]
-id = "GHSA-6jpm-p5cq-9q44"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: terser 5.46.0 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-2m5v-pch6-74hx"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-4qv8-2p9j-2685"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-4w7w-5xrc-9h26"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-55wc-3pg8-jfw6"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-9fm3-97px-rjf6"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-f72v-6w45-q472"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-qrxm-fqhp-jwvm"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-xjj6-f33q-929c"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: undici 6.29.0, undici 7.29.1 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
 id = "GHSA-w5hq-g745-h8pq"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: uuid 8.3.2 (npm). Se corrige en VIC-147."
-
-[[IgnoredVulns]]
-id = "GHSA-9jrq-w75r-8gcw"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: vite 7.3.6 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-rq7h-c2jc-7f22"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: vite 7.3.6 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-g84c-rxfj-3j2c"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: webpack-dev-middleware 7.4.5 (npm). Se corrige en VIC-126."
 
 [[IgnoredVulns]]
 id = "GHSA-7487-9gcw-9w8w"
@@ -704,12 +489,3 @@ id = "GHSA-v674-7268-hvqh"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: websocket-driver 0.7.5 (npm). Se corrige en VIC-147."
 
-[[IgnoredVulns]]
-id = "GHSA-37g9-w4hg-h9qr"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: ws 8.21.3 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-mrhx-c7xc-m3w5"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zod 4.3.6 (npm). Se corrige en VIC-126."
