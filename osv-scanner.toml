@@ -175,6 +175,21 @@ ignoreUntil = 2027-01-08T00:00:00Z
 reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.4). Se corrige en VIC-147."
 
 [[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
+
+[[IgnoredVulns]]
 id = "GHSA-x4vx-rjvf-j5p4"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147."
