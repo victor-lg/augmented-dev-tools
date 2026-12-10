@@ -23,7 +23,8 @@ Y que, en el sentido JSON → TOML, una clave con cualquier carácter, también 
 - **Excluye:**
   - El resto del comportamiento de la herramienta: el soporte de la especificación TOML, el formato de la salida (salvo cómo se escriben las claves en las posiciones de FR-03) y la interfaz. Se especificará cuando se toque.
   - El soporte incompleto de TOML del parser heredado, que queda como está. Esta spec no exige que el conversor entienda construcciones que hoy no entiende, como las claves entre comillas (`["__proto__"]`) o las claves con punto en una línea `clave = valor`.
-  - El fallo de JSON → TOML con tablas de más de un nivel, que afecta a cualquier clave: `{"a": {"b": {"c": 1}}}` sale como `[b]` en lugar de `[a.b]` (VIC-151). Tampoco se fija cómo se escriben las claves en esas tablas.
+  - El fallo de JSON → TOML con tablas de más de un nivel, que afecta a cualquier clave: `{"a": {"b": {"c": 1}}}` sale como `[b]` en lugar de `[a.b]` (VIC-151). Son las tablas que excluye FR-01: un objeto con valor objeto dentro de un objeto del primer nivel o de un objeto de un array del primer nivel. Tampoco se fija cómo se escriben las claves en esas tablas. Las tablas de array dentro de un objeto del primer nivel (`[[a.b]]`) no son de esas: FR-03 sí fija cómo se escribe su nombre.
+  - Las claves con un sustituto UTF-16 suelto (en el JSON, `"\ud800"`, por ejemplo), que `JSON.parse` acepta y TOML no puede representar, ni tal cual ni con un escape: FR-03 no fija cómo se escriben. NFR-01 sí las cubre: la conversión termina sin error y en tiempo acotado.
   - Las claves con cualquier carácter en el sentido TOML → JSON: el parser heredado no construye expresiones regulares con la entrada, y su soporte incompleto queda como está. En particular, no lee claves entre comillas, así que una salida de JSON → TOML con claves entre comillas no se puede volver a convertir a JSON con esta herramienta.
   - Otras claves con el nombre de una propiedad heredada (`toString`, `hasOwnProperty`…). FR-01 no dice cómo se convierten. FR-02 sí las cubre: tampoco pueden alterar objetos compartidos.
 
@@ -89,9 +90,9 @@ La persona que usa la herramienta y pega un texto JSON o TOML, que puede venir d
   - U+0001 y U+007F (en el JSON, `"\u0001"` y `"\u007f"`): `["\u0001"]` y `["\u007F"]`.
   - Las claves «bare» `abc`, `A-Z_09` y `-`: tal cual, sin comillas (`[abc]`, `[A-Z_09]` y `[-]`).
 - **AC-08 → FR-03:** Dado el sentido JSON → TOML y, una a una, estas entradas, cuando se convierte cada una, la conversión termina sin error y las líneas no vacías de la salida son exactamente, en este orden, las indicadas:
-  - `{"(x": 1, "t": {"[t.v": 1}, "a.b": {"c": 2}, "[y": [{"v": 1}]}`: `"(x" = 1`, `[t]`, `"[t.v" = 1`, `["a.b"]`, `c = 2`, `[["[y"]]` y `v = 1`.
+  - `{"(x": 1, "t": {"[t.v": 1}, "a.b": {"c": 2}, "[y": [{"e f": 1}]}`: `"(x" = 1`, `[t]`, `"[t.v" = 1`, `["a.b"]`, `c = 2`, `[["[y"]]` y `"e f" = 1`.
   - `{"": {"y": [{"v": 1}]}}` (la clave vacía en la raíz, con una tabla de array dentro): `[""]`, `[["".y]]` y `v = 1`.
-  - `{"a b": {"c.d": [{"e f": 1}]}}`: `["a b"]`, `[["a b"."c.d"]]` y `"e f" = 1`.
+  - `{"a b": {"c.d": [{"v": 1}]}}`: `["a b"]`, `[["a b"."c.d"]]` y `v = 1`.
 - **AC-09 → NFR-01:** Dado el sentido JSON → TOML y la entrada `{"(a+)+b": {"[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!": 1}}` (la clave de dentro es `[`, 40 letras `a` y `!`), cuando se convierte, la conversión termina sin error en menos de 1 segundo y las líneas no vacías de la salida son exactamente, en este orden, `["(a+)+b"]` y `"[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!" = 1`.
 - **AC-10 → NFR-01:** Dado el sentido JSON → TOML y la entrada `{"a": {"(a+)+b": {"[a.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!": 1}}}` (una tabla anidada, fuera de FR-03; la clave más interna es `[a.`, 40 letras `a` y `!`), cuando se convierte, la conversión termina sin error en menos de 1 segundo. Este AC no dice nada de la salida, que depende del fallo de las tablas de más de un nivel (§2).
 
