@@ -7,50 +7,108 @@ import { CodeEditorComponent } from '../../core/components/code-editor/code-edit
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type TomlValue = any;
 
-function jsonToToml(obj: Record<string, TomlValue>, prefix = ''): string {
+// La entrada no es confiable: la salida se construye por estructura, sin
+// expresiones regulares hechas con sus claves, y cada clave se escribe como
+// clave TOML válida (SPEC-JSONTOML-001, FR-03).
+
+// Una pieza de la salida: un bloque de líneas `clave = valor` o la cabecera
+// de una tabla (`[ruta]`) o de una tabla de array (`[[ruta]]`).
+type Pieza = { lineas: string } | { ruta: string[]; deArray: boolean };
+
+const ESCAPES_TOML: Record<number, string> = { 8: '\\b', 9: '\\t', 10: '\\n', 12: '\\f', 13: '\\r' };
+
+// Una clave «bare» se escribe tal cual; las demás, como cadena básica.
+function claveToml(k: string): string {
+  if (/^[A-Za-z0-9_-]+$/.test(k)) return k;
+  let r = '"';
+  for (const c of k) {
+    const n = c.codePointAt(0)!;
+    if (c === '"' || c === '\\') r += '\\' + c;
+    else if (ESCAPES_TOML[n]) r += ESCAPES_TOML[n];
+    else if (n < 0x20 || n === 0x7f) r += '\\u' + n.toString(16).toUpperCase().padStart(4, '0');
+    else r += c;
+  }
+  return r + '"';
+}
+
+// La primera clave, en cualquier posición, con un sustituto UTF-16 suelto.
+function claveIrrepresentable(valor: TomlValue): string | undefined {
+  if (valor === null || typeof valor !== 'object') return undefined;
+  for (const [k, v] of Object.entries(valor)) {
+    if (/\p{Cs}/u.test(k)) return k;
+    const dentro = claveIrrepresentable(v);
+    if (dentro !== undefined) return dentro;
+  }
+  return undefined;
+}
+
+// La cabecera de una tabla dentro de otra tabla pierde la ruta de esta, como
+// hacía la salida heredada con las tablas de más de un nivel (VIC-151).
+// Solo si la cabecera sigue empezando por esa ruta y es más larga: una que ya
+// la perdió en un nivel inferior queda como está.
+function sinPrefijo(p: Pieza, ruta: string[]): Pieza {
+  if ('lineas' in p || p.deArray || p.ruta.length <= ruta.length) return p;
+  if (!ruta.every((tramo, i) => p.ruta[i] === tramo)) return p;
+  return { ruta: p.ruta.slice(ruta.length), deArray: false };
+}
+
+function piezas(obj: Record<string, TomlValue>, prefijo: string[]): Pieza[] {
   const lines: string[] = [];
-  const tables: Array<{ key: string; val: Record<string, TomlValue> }> = [];
-  const arrayTables: Array<{ key: string; val: Record<string, TomlValue>[] }> = [];
+  const tables: Array<{ ruta: string[]; val: Record<string, TomlValue> }> = [];
+  const arrayTables: Array<{ ruta: string[]; val: Record<string, TomlValue>[] }> = [];
 
   for (const [k, v] of Object.entries(obj)) {
-    const fullKey = prefix ? `${prefix}.${k}` : k;
-    if (v === null) { lines.push(`${k} = "null"`); }
-    else if (typeof v === 'boolean') { lines.push(`${k} = ${v}`); }
-    else if (typeof v === 'number') { lines.push(`${k} = ${v}`); }
+    const ruta = [...prefijo, k];
+    const key = claveToml(k);
+    if (v === null) { lines.push(`${key} = "null"`); }
+    else if (typeof v === 'boolean') { lines.push(`${key} = ${v}`); }
+    else if (typeof v === 'number') { lines.push(`${key} = ${v}`); }
     else if (typeof v === 'string') {
       const escaped = v.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
-      lines.push(`${k} = "${escaped}"`);
+      lines.push(`${key} = "${escaped}"`);
     } else if (Array.isArray(v)) {
-      if (v.length === 0) { lines.push(`${k} = []`); }
+      if (v.length === 0) { lines.push(`${key} = []`); }
       else if (v.every(x => typeof x !== 'object' || x === null)) {
         const items = v.map(x => x === null ? '"null"' : typeof x === 'string' ? `"${x.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"` : String(x));
-        lines.push(`${k} = [${items.join(', ')}]`);
+        lines.push(`${key} = [${items.join(', ')}]`);
       } else if (v.every(x => x !== null && typeof x === 'object' && !Array.isArray(x))) {
-        arrayTables.push({ key: fullKey, val: v as Record<string, TomlValue>[] });
+        arrayTables.push({ ruta, val: v as Record<string, TomlValue>[] });
       } else {
-        lines.push(`${k} = []  # mixed array not fully supported`);
+        lines.push(`${key} = []  # mixed array not fully supported`);
       }
     } else if (typeof v === 'object') {
-      tables.push({ key: fullKey, val: v as Record<string, TomlValue> });
+      tables.push({ ruta, val: v as Record<string, TomlValue> });
     }
   }
 
-  const result: string[] = [];
-  if (lines.length) result.push(lines.join('\n'));
+  const result: Pieza[] = [];
+  if (lines.length) result.push({ lineas: lines.join('\n') });
 
-  for (const { key, val } of tables) {
-    result.push(`\n[${key}]`);
-    result.push(jsonToToml(val, key).replace(new RegExp(`^\\[${key.replace('.', '\\.')}\\.`, 'gm'), '['));
+  for (const { ruta, val } of tables) {
+    result.push({ ruta, deArray: false });
+    result.push(...piezas(val, ruta).map(p => sinPrefijo(p, ruta)));
   }
 
-  for (const { key, val } of arrayTables) {
+  for (const { ruta, val } of arrayTables) {
     for (const item of val) {
-      result.push(`\n[[${key}]]`);
-      result.push(jsonToToml(item as Record<string, TomlValue>, key));
+      result.push({ ruta, deArray: true });
+      result.push(...piezas(item, ruta));
     }
   }
 
-  return result.filter(Boolean).join('\n');
+  return result;
+}
+
+function jsonToToml(obj: Record<string, TomlValue>): string {
+  const irrepresentable = claveIrrepresentable(obj);
+  if (irrepresentable !== undefined) {
+    throw new Error(`Key ${JSON.stringify(irrepresentable)} cannot be represented in TOML: it contains an unpaired UTF-16 surrogate.`);
+  }
+  return piezas(obj, []).map(p => {
+    if ('lineas' in p) return p.lineas;
+    const nombre = p.ruta.map(claveToml).join('.');
+    return p.deArray ? `\n[[${nombre}]]` : `\n[${nombre}]`;
+  }).join('\n');
 }
 
 // ---- TOML -> JSON parser ----

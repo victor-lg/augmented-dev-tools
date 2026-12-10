@@ -391,6 +391,8 @@ describe('JsonTomlComponent · claves con cualquier carácter (SPEC-JSONTOML-001
       ['{"t": {"arr": [{"o": {"x": 1}}]}}', ['[t]', '[[t.arr]]', '[arr.o]', 'x = 1']],
       ['{"arr": [{"o": {"x": 1, "p": {"y": 2}}}]}', ['[[arr]]', '[arr.o]', 'x = 1', '[p]', 'y = 2']],
       ['{"a": {"b": {"c": [{"x": 1}]}}}', ['[a]', '[b]', '[[a.b.c]]', 'x = 1']],
+      ['{"c": {"x": {"c": {"y": 1}}}}', ['[c]', '[x]', '[c]', 'y = 1']],
+      ['{"a": {"b": {"c": [{"o": {"x": 1}}]}}}', ['[a]', '[b]', '[[a.b.c]]', '[c.o]', 'x = 1']],
     ];
 
     for (const [entrada, esperadas] of casos) {
