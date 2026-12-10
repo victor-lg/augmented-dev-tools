@@ -210,21 +210,6 @@ ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: body-parser 1.20.8, body-parser 2.3.0 (npm). Se corrige en VIC-126."
 
 [[IgnoredVulns]]
-id = "GHSA-ghv9-86vm-4v8m"
-ignoreUntil = 2027-01-08T00:00:00Z
-reason = "Heredado: cross-spawn 7.0.6 (npm), crítico (CVSS 9.2). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-m6qr-m48x-3xhh"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: cross-spawn 7.0.6 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
-id = "GHSA-w3gc-668g-rf8f"
-ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: cross-spawn 7.0.6 (npm). Se corrige en VIC-126."
-
-[[IgnoredVulns]]
 id = "GHSA-39q2-94rc-95cp"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126."
@@ -463,11 +448,6 @@ reason = "Heredado: minimatch 10.2.6, minimatch 9.0.9 (npm). Se corrige en VIC-1
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: minimatch 10.2.6, minimatch 9.0.9 (npm). Se corrige en VIC-147."
-
-[[IgnoredVulns]]
-id = "GHSA-67c8-pqhq-4rmx"
-ignoreUntil = 2027-01-08T00:00:00Z
-reason = "Heredado: piscina 5.2.0 (npm), crítico (CVSS 9.2). Se corrige en VIC-126."
 
 [[IgnoredVulns]]
 id = "GHSA-rj75-hqrm-r3gf"
