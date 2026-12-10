@@ -16,7 +16,7 @@ Solo lee el repo (`permissions: contents: read`), no usa secretos y la app no va
 3. Abajo, en **Artifacts**, descarga **app-windows**. Hace falta haber iniciado sesión en GitHub.
 4. Descomprime el `.zip`. Dentro están:
    - `dev-core-tools.exe`: el ejecutable suelto, que se abre sin instalar nada;
-   - `nsis/Dev Core Tools_<versión>_x64-setup.exe`: el instalador, por si quieres probar también la instalación.
+   - `bundle/nsis/Dev Core Tools_<versión>_x64-setup.exe`: el instalador, por si quieres probar también la instalación.
 
 El artefacto se borra a los 7 días. Si ya no está, vuelve a lanzar el workflow a mano.
 
