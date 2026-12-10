@@ -304,7 +304,7 @@ describe('JsonTomlComponent · claves con cualquier carácter (SPEC-JSONTOML-001
       .map(k => [`"${k}"`, `["${k}"]`]);
     const casos: string[][] = [
       ...comoCadena,
-      [String.raw`"😀"`, '["😀"]'],
+      [String.raw`"\ud83d\ude00"`, '["😀"]'],
       [String.raw`"\\"`, String.raw`["\\"]`],
       [String.raw`"\""`, String.raw`["\""]`],
       ['""', '[""]'],
