@@ -1,0 +1,81 @@
+# Compila la app de escritorio en Windows y la deja como artefacto del run (VIC-163).
+#
+# Sirve para probar la app a mano sin compilarla en un Windows propio, donde
+# `npm ci` y la compilación de los crates ejecutarían sus scripts fuera de
+# cualquier sandbox. Cómo descargarla y probarla: docs/app-windows.md.
+#
+# Solo lee el repo, no usa secretos y no firma nada: sin firma, Windows
+# SmartScreen avisa al abrir la app. Las acciones van fijadas por SHA, con las
+# mismas versiones que ci.yml. El agente no puede modificar este fichero: su
+# token no tiene el permiso `workflow`.
+
+name: app-windows
+
+on:
+  # Nunca pull_request_target: el código del PR corre sin secretos ni escritura.
+  pull_request:
+    branches: [main]
+    paths:
+      - angular.json
+      - package.json
+      - package-lock.json
+      - "src-tauri/**"
+      # Para que un cambio en este workflow se pruebe en su propio PR.
+      - .github/workflows/app-windows.yml
+  # A mano, desde Actions; para probar la app de `main`, lánzalo sobre `main`.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-windows:
+    name: app-windows
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      # Fijada por SHA (v7.0.1), la misma que ci.yml. Para actualizar, cambia SHA y comentario a la vez.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      # Rama master de dtolnay/rust-toolchain a 2026-11-15, la misma que ci.yml; la versión la fija `toolchain`.
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+        with:
+          toolchain: stable
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri
+
+      - name: Instalar dependencias de Angular
+        run: npm ci
+
+      # `tauri build` compila Angular (beforeBuildCommand) y Rust en release.
+      # Solo el instalador NSIS: el MSI necesitaría descargar WiX y no hace
+      # falta para probar. Lo que va tras el segundo `--` es para cargo.
+      - name: Compilar la app
+        run: npm run tauri -- build --bundles nsis -- --locked
+
+      # Fijada por SHA (v7.0.2). Para actualizar, cambia SHA y comentario a la vez.
+      # Dentro del zip: dev-core-tools.exe (el ejecutable suelto) y
+      # bundle/nsis/*-setup.exe (el instalador).
+      - name: Subir la app como artefacto
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-windows
+          path: |
+            src-tauri/target/release/dev-core-tools.exe
+            src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 7
