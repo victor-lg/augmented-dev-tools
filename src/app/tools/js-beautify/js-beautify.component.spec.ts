@@ -105,6 +105,14 @@ describe('JsBeautifyComponent · salida de js-beautify (caracterización, VIC-16
     ].join('\n'));
   });
 
+  it('ignora los espacios y saltos de línea alrededor de la entrada', () => {
+    expect(embellecer('css', '  \n\t.a{color:red} \n')).toBe('.a {\n  color: red\n}');
+  });
+
+  it('JS: conserva las líneas en blanco de la entrada', () => {
+    expect(embellecer('js', 'var a = 1;\n\n\nvar b = 2;')).toBe('var a = 1;\n\n\nvar b = 2;');
+  });
+
   it('cuenta las líneas de la salida', () => {
     const c = new JsBeautifyComponent();
     c.inputVal.set('function f(a,b){if(a){return b}else{return 1}}');
