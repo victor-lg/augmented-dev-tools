@@ -84,9 +84,6 @@
       "http-proxy-middleware@3": "3.0.11",
       "terser": "5.51.4"
     },
-    "monaco-editor": {
-      "dompurify": "3.5.1"
-    },
     "socket.io-adapter": {
       "ws": "8.23.2"
     }

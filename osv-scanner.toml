@@ -190,6 +190,121 @@ ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: css-what 7.0.0 (npm), lo traen svgo 4.1.0 y @angular/build; el arreglo exige css-what 8, versión mayor. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
+id = "GHSA-39q2-94rc-95cp"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-55q2-fjhq-7xh7"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-6688-9rhm-gjv2"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-76mc-f452-cxcm"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-c2j3-45gr-mqc4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-c6gr-qvv4-5v3f"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-cj63-jhhr-wcxv"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-cjmm-f4jc-qw8r"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-cmwh-pvxp-8882"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-crv5-9vww-q3g8"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-gvmj-g25r-r7wr"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-h7mw-gpvr-xq4m"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-h8r8-wccr-v5f2"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-hpcv-96wg-7vj8"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-hrxw-jjj6-2g2j"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-mrv2-3pqr-j5jr"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-qm7q-q8h9-jg8q"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7, dompurify 3.4.16 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-r47g-fvhr-h676"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-rp9w-3fw7-7cwq"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-v2wj-7wpq-c8vv"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-v9jr-rg53-9pgp"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-vxr8-fq34-vvx9"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-126; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
+id = "GHSA-x4vx-rjvf-j5p4"
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147; copia propia de DOMPurify 3.2.7 dentro de monaco-editor 0.55.1, que se sirve en assets/monaco; se corrige en VIC-147."
+
+[[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 ignoreUntil = 2027-02-07T00:00:00Z
 reason = "Heredado: glob 10.5.0, glob 13.0.6 (npm). Se corrige en VIC-126 y VIC-147."
