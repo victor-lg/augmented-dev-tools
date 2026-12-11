@@ -52,7 +52,6 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^21.2.32",
     "@angular/build": "^21.2.32",
     "@angular/cli": "^21.2.32",
     "@angular/compiler-cli": "^21.2.27",
@@ -80,10 +79,6 @@
   "overrides": {
     "typed-rest-client": {
       "qs": "6.17.1"
-    },
-    "@angular-devkit/build-angular": {
-      "http-proxy-middleware@3": "3.0.11",
-      "terser": "5.51.4"
     },
     "socket.io-adapter": {
       "ws": "8.23.2"
