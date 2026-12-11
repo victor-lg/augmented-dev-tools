@@ -4,9 +4,9 @@ import { JsBeautifyComponent } from './js-beautify.component';
 // en la app original. No hay spec del embellecedor; los AC no aplican porque
 // esta entrega solo restaura ese comportamiento.
 //
-// No reproducen el fallo de la app: el bundle de Karma (webpack) resuelve el
-// `typeof define` de js-beautify al compilar, y el `define.amd` global que deja
-// el cargador de Monaco solo lo ve el bundle de producción (esbuild).
+// No reproducen el fallo de la app: Karma compila con esbuild, como la app,
+// pero nunca carga el cargador AMD de Monaco, que es el que deja el
+// `define.amd` global. Estos tests crean el componente sin el editor.
 
 type Modo = 'js' | 'css' | 'html';
 
