@@ -4,11 +4,10 @@
   "karma": {
     "projectType": "angular-cli",
     "config": {
-      "frameworks": ["jasmine", "@angular-devkit/build-angular"],
+      "frameworks": ["jasmine"],
       "plugins": [
         "karma-jasmine",
-        "karma-chrome-launcher",
-        "@angular-devkit/build-angular/plugins/karma"
+        "karma-chrome-launcher"
       ],
       "browsers": ["ChromeHeadless"]
     }
