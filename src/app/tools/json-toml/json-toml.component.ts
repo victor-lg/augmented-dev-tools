@@ -42,16 +42,10 @@ function claveIrrepresentable(valor: TomlValue): string | undefined {
   return undefined;
 }
 
-// La cabecera de una tabla dentro de otra tabla pierde la ruta de esta, como
-// hacía la salida heredada con las tablas de más de un nivel (VIC-151).
-// Solo si la cabecera sigue empezando por esa ruta y es más larga: una que ya
-// la perdió en un nivel inferior queda como está.
-function sinPrefijo(p: Pieza, ruta: string[]): Pieza {
-  if ('lineas' in p || p.deArray || p.ruta.length <= ruta.length) return p;
-  if (!ruta.every((tramo, i) => p.ruta[i] === tramo)) return p;
-  return { ruta: p.ruta.slice(ruta.length), deArray: false };
-}
-
+// Cada objeto sale como una tabla, y cada array de objetos como una tabla de
+// array por elemento, con su ruta completa desde la raíz. Dentro de cada uno,
+// primero las líneas `clave = valor`, después las tablas hijas y al final las
+// tablas de array hijas, cada grupo en el orden del JSON (FR-04).
 function piezas(obj: Record<string, TomlValue>, prefijo: string[]): Pieza[] {
   const lines: string[] = [];
   const tables: Array<{ ruta: string[]; val: Record<string, TomlValue> }> = [];
@@ -86,7 +80,7 @@ function piezas(obj: Record<string, TomlValue>, prefijo: string[]): Pieza[] {
 
   for (const { ruta, val } of tables) {
     result.push({ ruta, deArray: false });
-    result.push(...piezas(val, ruta).map(p => sinPrefijo(p, ruta)));
+    result.push(...piezas(val, ruta));
   }
 
   for (const { ruta, val } of arrayTables) {

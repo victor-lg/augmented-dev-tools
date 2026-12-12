@@ -460,6 +460,7 @@ describe('JsonTomlComponent · tablas anidadas (SPEC-JSONTOML-001)', () => {
   // FR-04, sin AC propio: las entradas de los antiguos casos de caracterización
   // (VIC-150), que fijaban la salida heredada sin la ruta completa, con la
   // salida que fija FR-04. Los que repiten un caso de AC-12 no se repiten aquí.
+  // El último caso no viene de ellos: fija el orden de las tablas de array.
   describe('FR-04: tablas de más de un nivel, también dentro de tablas de array', () => {
     const casos: Array<[string, string[]]> = [
       ['{"a": {"b": {"c": {"d": 1}}}}', ['[a]', '[a.b]', '[a.b.c]', 'd = 1']],
@@ -467,6 +468,8 @@ describe('JsonTomlComponent · tablas anidadas (SPEC-JSONTOML-001)', () => {
       ['{"arr": [{"o": {"x": 1, "p": {"y": 2}}}]}', ['[[arr]]', '[arr.o]', 'x = 1', '[arr.o.p]', 'y = 2']],
       ['{"c": {"x": {"c": {"y": 1}}}}', ['[c]', '[c.x]', '[c.x.c]', 'y = 1']],
       ['{"a": {"b": {"c": [{"o": {"x": 1}}]}}}', ['[a]', '[a.b]', '[[a.b.c]]', '[a.b.c.o]', 'x = 1']],
+      // Dos tablas de array hermanas, en el orden del JSON.
+      ['{"q": [{"w": 2}], "p": [{"v": 1}]}', ['[[q]]', 'w = 2', '[[p]]', 'v = 1']],
     ];
 
     for (const [entrada, esperadas] of casos) {
