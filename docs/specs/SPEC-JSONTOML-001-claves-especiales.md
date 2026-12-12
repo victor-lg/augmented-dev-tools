@@ -1,7 +1,7 @@
 ---
 id: SPEC-JSONTOML-001
 titulo: Conversión fiel de claves, tablas anidadas y valores de cadena en json-toml
-estado: en-revision
+estado: aprobada
 version: 0.6
 riesgo: R2
 sustituye: null
