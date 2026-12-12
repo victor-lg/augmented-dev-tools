@@ -381,27 +381,99 @@ describe('JsonTomlComponent · claves con cualquier carácter (SPEC-JSONTOML-001
       });
     }
   });
+});
 
-  // Caracterización, sin AC: el fallo de las tablas de más de un nivel es de
-  // VIC-151 y queda fuera de la spec (§2). Este PR no debe cambiarlo.
-  describe('tablas de más de un nivel: la salida de main no cambia (VIC-151)', () => {
+// SPEC-JSONTOML-001 (VIC-151): en JSON → TOML, cada objeto, a cualquier
+// profundidad, sale como una tabla con su ruta completa y en un orden fijo.
+
+describe('JsonTomlComponent · tablas anidadas (SPEC-JSONTOML-001)', () => {
+  // Comprueba que la entrada da, sin error, exactamente esas líneas no vacías.
+  function daLineas(entrada: string, esperadas: string[]): void {
+    const r = convertir('json-toml', entrada);
+
+    expect(r.error).toBe('');
+    expect(lineas(r.salida)).toEqual(esperadas);
+  }
+
+  describe('SPEC-JSONTOML-001/AC-12: cada tabla lleva su ruta completa', () => {
     const casos: Array<[string, string[]]> = [
-      ['{"a": {"b": {"c": 1}}}', ['[a]', '[b]', 'c = 1']],
-      ['{"a": {"b": {"c": {"d": 1}}}}', ['[a]', '[b]', '[c]', 'd = 1']],
-      ['{"t": {"arr": [{"o": {"x": 1}}]}}', ['[t]', '[[t.arr]]', '[arr.o]', 'x = 1']],
-      ['{"arr": [{"o": {"x": 1, "p": {"y": 2}}}]}', ['[[arr]]', '[arr.o]', 'x = 1', '[p]', 'y = 2']],
-      ['{"a": {"b": {"c": [{"x": 1}]}}}', ['[a]', '[b]', '[[a.b.c]]', 'x = 1']],
-      ['{"c": {"x": {"c": {"y": 1}}}}', ['[c]', '[x]', '[c]', 'y = 1']],
-      ['{"a": {"b": {"c": [{"o": {"x": 1}}]}}}', ['[a]', '[b]', '[[a.b.c]]', '[c.o]', 'x = 1']],
+      ['{"a": {"b": {"c": 1}}}', ['[a]', '[a.b]', 'c = 1']],
+      ['{"a": {"b": {}}}', ['[a]', '[a.b]']],
+      ['{"x": [{"t": {"u": {"c": 1}}}]}', ['[[x]]', '[x.t]', '[x.t.u]', 'c = 1']],
+      ['{"a": {"b": {"c": [{"v": 1}]}}}', ['[a]', '[a.b]', '[[a.b.c]]', 'v = 1']],
+      ['{"x": [{"y": [{"z": {"v": 1}}]}]}', ['[[x]]', '[[x.y]]', '[x.y.z]', 'v = 1']],
+      ['{"a b": {"c.d": {"": {"v": 1}}}}', ['["a b"]', '["a b"."c.d"]', '["a b"."c.d".""]', 'v = 1']],
     ];
 
     for (const [entrada, esperadas] of casos) {
-      it(entrada, () => {
+      it(`SPEC-JSONTOML-001/AC-12: ${entrada}`, () => daLineas(entrada, esperadas));
+    }
+  });
+
+  describe('SPEC-JSONTOML-001/AC-13: líneas, después tablas y después tablas de array', () => {
+    const casos: Array<[string, string[]]> = [
+      ['{"a": {"b": {"c": 1}, "d": 2}}', ['[a]', 'd = 2', '[a.b]', 'c = 1']],
+      ['{"a": {"d": 2, "b": {"c": 1}}}', ['[a]', 'd = 2', '[a.b]', 'c = 1']],
+      ['{"x": [{"t": {"c": 1}, "d": 2}]}', ['[[x]]', 'd = 2', '[x.t]', 'c = 1']],
+      ['{"r": [{"v": 1}], "t": {"w": [{"z": 2}], "u": {"y": 3}, "k": 4}}',
+        ['[t]', 'k = 4', '[t.u]', 'y = 3', '[[t.w]]', 'z = 2', '[[r]]', 'v = 1']],
+      ['{"b": 1, "2": 2, "t": {"10": 1, "1": 2}}', ['2 = 2', 'b = 1', '[t]', '1 = 2', '10 = 1']],
+    ];
+
+    for (const [entrada, esperadas] of casos) {
+      it(`SPEC-JSONTOML-001/AC-13: ${entrada}`, () => daLineas(entrada, esperadas));
+    }
+  });
+
+  it('SPEC-JSONTOML-001/AC-14: las claves especiales en una tabla anidada', () => {
+    daLineas('{"a": {"__proto__": {"constructor": {"prototype": 1}}}}',
+      ['[a]', '[a.__proto__]', '[a.__proto__.constructor]', 'prototype = 1']);
+  });
+
+  it('SPEC-JSONTOML-001/AC-15: la ida y vuelta JSON → TOML → JSON da las mismas claves y valores', () => {
+    const entrada = '{"a": {"b": {"c": 1}, "d": 2}, "x": [{"t": {"u": {"v": "s"}}}, {"w": true}]}';
+    const ida = convertir('json-toml', entrada);
+    expect(ida.error).toBe('');
+
+    const vuelta = convertir('toml-json', ida.salida);
+    expect(vuelta.error).toBe('');
+    expect(JSON.parse(vuelta.salida)).toEqual(JSON.parse(entrada));
+  });
+
+  describe('SPEC-JSONTOML-001/AC-20: las claves especiales anidadas no alteran objetos compartidos', () => {
+    const entradas = [
+      '{"a": {"__proto__": {"constructor": {"prototype": 1}}}}',
+      '{"x": [{"__proto__": {"polluted": true}}], "a": {"constructor": {"prototype": {"polluted": true}}}}',
+    ];
+
+    for (const entrada of entradas) {
+      it(`SPEC-JSONTOML-001/AC-20: ${entrada}`, () => {
         const r = convertir('json-toml', entrada);
 
         expect(r.error).toBe('');
-        expect(lineas(r.salida)).toEqual(esperadas);
+        expect(r.cambios).withContext('objetos compartidos alterados').toEqual([]);
+        expect(r.contaminado).withContext('({}).polluted o ([]).polluted definidos').toBeFalse();
       });
+    }
+  });
+
+  // FR-04, sin AC propio: las entradas de los antiguos casos de caracterización
+  // (VIC-150), que fijaban la salida heredada sin la ruta completa, con la
+  // salida que fija FR-04. Los que repiten un caso de AC-12 no se repiten aquí.
+  // El último caso no viene de ellos: fija el orden de las tablas de array.
+  describe('FR-04: tablas de más de un nivel, también dentro de tablas de array', () => {
+    const casos: Array<[string, string[]]> = [
+      ['{"a": {"b": {"c": {"d": 1}}}}', ['[a]', '[a.b]', '[a.b.c]', 'd = 1']],
+      ['{"t": {"arr": [{"o": {"x": 1}}]}}', ['[t]', '[[t.arr]]', '[t.arr.o]', 'x = 1']],
+      ['{"arr": [{"o": {"x": 1, "p": {"y": 2}}}]}', ['[[arr]]', '[arr.o]', 'x = 1', '[arr.o.p]', 'y = 2']],
+      ['{"c": {"x": {"c": {"y": 1}}}}', ['[c]', '[c.x]', '[c.x.c]', 'y = 1']],
+      ['{"a": {"b": {"c": [{"o": {"x": 1}}]}}}', ['[a]', '[a.b]', '[[a.b.c]]', '[a.b.c.o]', 'x = 1']],
+      // Dos tablas de array hermanas, en el orden del JSON.
+      ['{"q": [{"w": 2}], "p": [{"v": 1}]}', ['[[q]]', 'w = 2', '[[p]]', 'v = 1']],
+    ];
+
+    for (const [entrada, esperadas] of casos) {
+      it(`FR-04: ${entrada}`, () => daLineas(entrada, esperadas));
     }
   });
 });
