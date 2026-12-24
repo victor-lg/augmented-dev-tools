@@ -17,11 +17,11 @@ type Pieza = { lineas: string } | { ruta: string[]; deArray: boolean };
 
 const ESCAPES_TOML: Record<number, string> = { 8: '\\b', 9: '\\t', 10: '\\n', 12: '\\f', 13: '\\r' };
 
-// Una clave «bare» se escribe tal cual; las demás, como cadena básica.
-function claveToml(k: string): string {
-  if (/^[A-Za-z0-9_-]+$/.test(k)) return k;
+// Una cadena básica de TOML: entre comillas dobles, con `"`, `\` y los
+// caracteres de control escapados (FR-03 y FR-05).
+function cadenaToml(s: string): string {
   let r = '"';
-  for (const c of k) {
+  for (const c of s) {
     const n = c.codePointAt(0)!;
     if (c === '"' || c === '\\') r += '\\' + c;
     else if (ESCAPES_TOML[n]) r += ESCAPES_TOML[n];
@@ -31,13 +31,32 @@ function claveToml(k: string): string {
   return r + '"';
 }
 
-// La primera clave, en cualquier posición, con un sustituto UTF-16 suelto.
-function claveIrrepresentable(valor: TomlValue): string | undefined {
+// Una clave «bare» se escribe tal cual; las demás, como cadena básica.
+function claveToml(k: string): string {
+  return /^[A-Za-z0-9_-]+$/.test(k) ? k : cadenaToml(k);
+}
+
+// La primera clave o el primer valor de cadena, en cualquier posición, con un
+// sustituto UTF-16 suelto. De un valor se da la clave más cercana que lo
+// contiene: la suya o la del array en el que está (FR-03 y FR-05).
+type Irrepresentable = { clave: string; deValor: boolean };
+
+function irrepresentable(valor: TomlValue, clave?: string): Irrepresentable | undefined {
+  if (typeof valor === 'string') {
+    return clave !== undefined && /\p{Cs}/u.test(valor) ? { clave, deValor: true } : undefined;
+  }
   if (valor === null || typeof valor !== 'object') return undefined;
+  if (Array.isArray(valor)) {
+    for (const x of valor) {
+      const dentro = irrepresentable(x, clave);
+      if (dentro) return dentro;
+    }
+    return undefined;
+  }
   for (const [k, v] of Object.entries(valor)) {
-    if (/\p{Cs}/u.test(k)) return k;
-    const dentro = claveIrrepresentable(v);
-    if (dentro !== undefined) return dentro;
+    if (/\p{Cs}/u.test(k)) return { clave: k, deValor: false };
+    const dentro = irrepresentable(v, k);
+    if (dentro) return dentro;
   }
   return undefined;
 }
@@ -57,13 +76,11 @@ function piezas(obj: Record<string, TomlValue>, prefijo: string[]): Pieza[] {
     if (v === null) { lines.push(`${key} = "null"`); }
     else if (typeof v === 'boolean') { lines.push(`${key} = ${v}`); }
     else if (typeof v === 'number') { lines.push(`${key} = ${v}`); }
-    else if (typeof v === 'string') {
-      const escaped = v.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
-      lines.push(`${key} = "${escaped}"`);
-    } else if (Array.isArray(v)) {
+    else if (typeof v === 'string') { lines.push(`${key} = ${cadenaToml(v)}`); }
+    else if (Array.isArray(v)) {
       if (v.length === 0) { lines.push(`${key} = []`); }
       else if (v.every(x => typeof x !== 'object' || x === null)) {
-        const items = v.map(x => x === null ? '"null"' : typeof x === 'string' ? `"${x.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"` : String(x));
+        const items = v.map(x => x === null ? '"null"' : typeof x === 'string' ? cadenaToml(x) : String(x));
         lines.push(`${key} = [${items.join(', ')}]`);
       } else if (v.every(x => x !== null && typeof x === 'object' && !Array.isArray(x))) {
         arrayTables.push({ ruta, val: v as Record<string, TomlValue>[] });
@@ -94,9 +111,10 @@ function piezas(obj: Record<string, TomlValue>, prefijo: string[]): Pieza[] {
 }
 
 function jsonToToml(obj: Record<string, TomlValue>): string {
-  const irrepresentable = claveIrrepresentable(obj);
-  if (irrepresentable !== undefined) {
-    throw new Error(`Key ${JSON.stringify(irrepresentable)} cannot be represented in TOML: it contains an unpaired UTF-16 surrogate.`);
+  const malo = irrepresentable(obj);
+  if (malo) {
+    const que = malo.deValor ? `The value of key ${JSON.stringify(malo.clave)}` : `Key ${JSON.stringify(malo.clave)}`;
+    throw new Error(`${que} cannot be represented in TOML: it contains an unpaired UTF-16 surrogate.`);
   }
   return piezas(obj, []).map(p => {
     if ('lineas' in p) return p.lineas;

@@ -546,6 +546,26 @@ describe('JsonTomlComponent · valores de cadena (SPEC-JSONTOML-001)', () => {
     }
   });
 
+  // FR-05, sin AC propio: el valor de una clave va siempre entre comillas,
+  // también si sería una clave «bare».
+  it('FR-05: un valor de cadena que sería una clave «bare» va entre comillas', () => {
+    const r = convertir('json-toml', '{"a": "abc"}');
+
+    expect(r.error).toBe('');
+    expect(lineas(r.salida)).toEqual(['a = "abc"']);
+  });
+
+  // FR-05, sin AC propio: el mensaje dice si lo que no se puede representar es
+  // una clave (FR-03) o un valor (FR-05).
+  it('FR-05: el error de un valor dice que es el valor, y el de una clave, que es la clave', () => {
+    const deValor = convertir('json-toml', String.raw`{"a": "x\ud800"}`);
+    const deClave = convertir('json-toml', String.raw`{"a\ud800": 1}`);
+
+    expect(deValor.error).toMatch(/\bvalue\b/i);
+    expect(deClave.error).toMatch(/^Error: Key /);
+    expect(deClave.error).not.toMatch(/\bvalue\b/i);
+  });
+
   it('SPEC-JSONTOML-001/AC-21: valores de cadena pensados para el retroceso catastrófico terminan en menos de 1 s', () => {
     const r = cronometrar(String.raw`{"t": {"v": ["(a+)+b", "[${CUARENTA_A}!\n[x]"], "w": "(a+)+b[${CUARENTA_A}!"}}`);
 
