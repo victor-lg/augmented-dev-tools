@@ -477,3 +477,79 @@ describe('JsonTomlComponent · tablas anidadas (SPEC-JSONTOML-001)', () => {
     }
   });
 });
+
+// SPEC-JSONTOML-001 (VIC-165): en JSON → TOML, cada valor de cadena se escribe
+// como cadena básica de TOML, sin añadir estructura a la salida, o con un error
+// claro si TOML no puede representarlo.
+
+describe('JsonTomlComponent · valores de cadena (SPEC-JSONTOML-001)', () => {
+  // Comprueba que la entrada da un error que contiene `TOML` y una de esas
+  // claves escrita como cadena JSON, sin salida.
+  function daError(entrada: string, claves: string[]): void {
+    const r = convertir('json-toml', entrada);
+
+    expect(r.salida).toBe('');
+    expect(r.error).toContain('TOML');
+    expect(claves.some(k => r.error.includes(k)))
+      .withContext(`el error «${r.error}» nombra una de ${claves.join(', ')}`)
+      .toBeTrue();
+  }
+
+  describe('SPEC-JSONTOML-001/AC-16: cada valor de cadena como cadena básica de TOML', () => {
+    // [entrada JSON, líneas no vacías esperadas], con los escapes tal cual.
+    const casos: Array<[string, string[]]> = [
+      [String.raw`{"a": ["x\n[evil]\nb = 1"]}`, [String.raw`a = ["x\n[evil]\nb = 1"]`]],
+      [String.raw`{"a": "x\n[evil]\nb = 1"}`, [String.raw`a = "x\n[evil]\nb = 1"`]],
+      [String.raw`{"a": "\b\f\u0001\u007f\t\r"}`, [String.raw`a = "\b\f\u0001\u007F\t\r"`]],
+      [String.raw`{"a": ["\"", "\\", "", "ñ😀", "a, b", "abc"]}`, [String.raw`a = ["\"", "\\", "", "ñ😀", "a, b", "abc"]`]],
+      [String.raw`{"t": {"u": {"s": ["]\n[x]"]}}}`, ['[t]', '[t.u]', String.raw`s = ["]\n[x]"]`]],
+      [String.raw`{"x": [{"s": "a\u0000b"}]}`, ['[[x]]', String.raw`s = "a\u0000b"`]],
+    ];
+
+    for (const [entrada, esperadas] of casos) {
+      it(`SPEC-JSONTOML-001/AC-16: ${entrada}`, () => {
+        const r = convertir('json-toml', entrada);
+
+        expect(r.error).toBe('');
+        expect(lineas(r.salida)).toEqual(esperadas);
+      });
+    }
+  });
+
+  describe('SPEC-JSONTOML-001/AC-17: un valor con un sustituto UTF-16 suelto da un error que nombra su clave', () => {
+    // [entrada JSON, la clave más cercana escrita como cadena JSON]
+    const casos: Array<[string, string]> = [
+      [String.raw`{"a": "x\ud800"}`, '"a"'],
+      [String.raw`{"t": {"u": ["ok", "\udc00"]}}`, '"u"'],
+      [String.raw`{"x": [{"k y": "\ud800"}]}`, '"k y"'],
+      [String.raw`{"m": [1, ["\udc00"]]}`, '"m"'],
+      [String.raw`{"m": [1, {"k": "\ud800"}]}`, '"k"'],
+    ];
+
+    for (const [entrada, clave] of casos) {
+      it(`SPEC-JSONTOML-001/AC-17: ${entrada}`, () => daError(entrada, [clave]));
+    }
+  });
+
+  it('SPEC-JSONTOML-001/AC-18: una clave irrepresentable en un objeto de un array mixto', () => {
+    daError(String.raw`{"m": [1, {"\ud800": 2}]}`, [String.raw`"\ud800"`]);
+  });
+
+  describe('SPEC-JSONTOML-001/AC-19: una clave y un valor irrepresentables dan un solo error', () => {
+    const casos: Array<[string, string[]]> = [
+      [String.raw`{"a\ud800": "\udc00"}`, [String.raw`"a\ud800"`]],
+      [String.raw`{"a\ud800": 1, "b": "\udc00"}`, [String.raw`"a\ud800"`, '"b"']],
+    ];
+
+    for (const [entrada, claves] of casos) {
+      it(`SPEC-JSONTOML-001/AC-19: ${entrada}`, () => daError(entrada, claves));
+    }
+  });
+
+  it('SPEC-JSONTOML-001/AC-21: valores de cadena pensados para el retroceso catastrófico terminan en menos de 1 s', () => {
+    const r = cronometrar(String.raw`{"t": {"v": ["(a+)+b", "[${CUARENTA_A}!\n[x]"], "w": "(a+)+b[${CUARENTA_A}!"}}`);
+
+    expect(r.error).toBe('');
+    expect(r.ms).toBeLessThan(1000);
+  });
+});
