@@ -2,10 +2,11 @@
 #
 # Avisos heredados del código anterior a la adopción del workflow: cada uno
 # caduca en una fecha, y a partir de ella osv-scanner vuelve a fallar en todos
-# los PR. Los críticos (CVSS 9 o más) caducan el 2027-01-08 (30 días) y el
-# resto el 2027-02-07 (60 días). Se corrigen en VIC-126 (npm, parche y
-# menores) y VIC-147 (crates de Rust y npm con versión mayor o sin arreglo);
-# al corregir uno, su entrada se borra en el mismo PR.
+# los PR. Los críticos (CVSS 9 o más) caducaban el 2027-01-08 (30 días) y el
+# resto el 2027-02-07 (60 días); los dos críticos de zip se prorrogaron al
+# 2027-02-07 (VIC-217, decisión de la persona). Se corrigen en VIC-126 (npm,
+# parche y menores) y VIC-147 (crates de Rust y npm con versión mayor o sin
+# arreglo); al corregir uno, su entrada se borra en el mismo PR.
 #
 # La CI usa la versión de `main`, no la del PR. Cambiar este fichero es R2.
 
@@ -147,32 +148,32 @@ reason = "Heredado: webpki-root-certs 1.0.9 (Cargo). Se corrige en VIC-147."
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0367"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0368"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0369"
-ignoreUntil = 2027-01-08T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.1). Se corrige en VIC-147."
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.1); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0429"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0545"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo). Se corrige en VIC-147."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0548"
-ignoreUntil = 2027-01-08T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.4). Se corrige en VIC-147."
+ignoreUntil = 2027-02-07T00:00:00Z
+reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.4); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "GHSA-2xp8-p559-r942"
