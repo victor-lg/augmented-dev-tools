@@ -36,11 +36,12 @@ function claveToml(k: string): string {
   return /^[A-Za-z0-9_-]+$/.test(k) ? k : cadenaToml(k);
 }
 
+// Una clave, o el valor de cadena de esa clave, que TOML no puede representar.
+type Irrepresentable = { clave: string; deValor: boolean };
+
 // La primera clave o el primer valor de cadena, en cualquier posición, con un
 // sustituto UTF-16 suelto. De un valor se da la clave más cercana que lo
 // contiene: la suya o la del array en el que está (FR-03 y FR-05).
-type Irrepresentable = { clave: string; deValor: boolean };
-
 function irrepresentable(valor: TomlValue, clave?: string): Irrepresentable | undefined {
   if (typeof valor === 'string') {
     return clave !== undefined && /\p{Cs}/u.test(valor) ? { clave, deValor: true } : undefined;
@@ -111,10 +112,11 @@ function piezas(obj: Record<string, TomlValue>, prefijo: string[]): Pieza[] {
 }
 
 function jsonToToml(obj: Record<string, TomlValue>): string {
-  const malo = irrepresentable(obj);
-  if (malo) {
-    const que = malo.deValor ? `The value of key ${JSON.stringify(malo.clave)}` : `Key ${JSON.stringify(malo.clave)}`;
-    throw new Error(`${que} cannot be represented in TOML: it contains an unpaired UTF-16 surrogate.`);
+  const sinRepresentar = irrepresentable(obj);
+  if (sinRepresentar) {
+    const clave = JSON.stringify(sinRepresentar.clave);
+    const sujeto = sinRepresentar.deValor ? `The value of key ${clave}` : `Key ${clave}`;
+    throw new Error(`${sujeto} cannot be represented in TOML: it contains an unpaired UTF-16 surrogate.`);
   }
   return piezas(obj, []).map(p => {
     if ('lineas' in p) return p.lineas;
