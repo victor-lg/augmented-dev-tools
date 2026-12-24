@@ -297,6 +297,14 @@ function cronometrar(entrada: string): Resultado & { ms: number } {
 
 const CUARENTA_A = 'a'.repeat(40);
 
+// Comprueba que la entrada da, sin error, exactamente esas líneas no vacías.
+function daLineas(entrada: string, esperadas: string[]): void {
+  const r = convertir('json-toml', entrada);
+
+  expect(r.error).toBe('');
+  expect(lineas(r.salida)).toEqual(esperadas);
+}
+
 describe('JsonTomlComponent · claves con cualquier carácter (SPEC-JSONTOML-001)', () => {
   describe('SPEC-JSONTOML-001/AC-07: la cabecera de una tabla con cada clave', () => {
     // [clave tal como va en el texto JSON, cabecera esperada según AC-07]
@@ -387,14 +395,6 @@ describe('JsonTomlComponent · claves con cualquier carácter (SPEC-JSONTOML-001
 // profundidad, sale como una tabla con su ruta completa y en un orden fijo.
 
 describe('JsonTomlComponent · tablas anidadas (SPEC-JSONTOML-001)', () => {
-  // Comprueba que la entrada da, sin error, exactamente esas líneas no vacías.
-  function daLineas(entrada: string, esperadas: string[]): void {
-    const r = convertir('json-toml', entrada);
-
-    expect(r.error).toBe('');
-    expect(lineas(r.salida)).toEqual(esperadas);
-  }
-
   describe('SPEC-JSONTOML-001/AC-12: cada tabla lleva su ruta completa', () => {
     const casos: Array<[string, string[]]> = [
       ['{"a": {"b": {"c": 1}}}', ['[a]', '[a.b]', 'c = 1']],
@@ -507,12 +507,7 @@ describe('JsonTomlComponent · valores de cadena (SPEC-JSONTOML-001)', () => {
     ];
 
     for (const [entrada, esperadas] of casos) {
-      it(`SPEC-JSONTOML-001/AC-16: ${entrada}`, () => {
-        const r = convertir('json-toml', entrada);
-
-        expect(r.error).toBe('');
-        expect(lineas(r.salida)).toEqual(esperadas);
-      });
+      it(`SPEC-JSONTOML-001/AC-16: ${entrada}`, () => daLineas(entrada, esperadas));
     }
   });
 
@@ -549,10 +544,7 @@ describe('JsonTomlComponent · valores de cadena (SPEC-JSONTOML-001)', () => {
   // FR-05, sin AC propio: el valor de una clave va siempre entre comillas,
   // también si sería una clave «bare».
   it('FR-05: un valor de cadena que sería una clave «bare» va entre comillas', () => {
-    const r = convertir('json-toml', '{"a": "abc"}');
-
-    expect(r.error).toBe('');
-    expect(lineas(r.salida)).toEqual(['a = "abc"']);
+    daLineas('{"a": "abc"}', ['a = "abc"']);
   });
 
   // FR-05, sin AC propio: el mensaje dice si lo que no se puede representar es
