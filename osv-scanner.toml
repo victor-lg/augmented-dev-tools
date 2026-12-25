@@ -1,12 +1,18 @@
 # Excepciones de osv-scanner (VIC-130, decisión de la persona en el PR #7).
 #
-# Avisos heredados del código anterior a la adopción del workflow: cada uno
-# caduca en una fecha, y a partir de ella osv-scanner vuelve a fallar en todos
-# los PR. Los críticos (CVSS 9 o más) caducaban el 2027-01-08 (30 días) y el
-# resto el 2027-02-07 (60 días); los dos críticos de zip se prorrogaron al
-# 2027-02-07 (VIC-217, decisión de la persona). Se corrigen en VIC-126 (npm,
-# parche y menores) y VIC-147 (crates de Rust y npm con versión mayor o sin
-# arreglo); al corregir uno, su entrada se borra en el mismo PR.
+# Cada excepción caduca en una fecha, y a partir de ella osv-scanner vuelve a
+# fallar en todos los PR. Al corregir un aviso, su entrada se borra en el mismo
+# PR.
+#
+# - «Heredado:»: avisos del código anterior a la adopción del workflow. Los
+#   críticos (CVSS 9 o más) caducaban el 2027-01-08 (30 días) y el resto el
+#   2027-02-07 (60 días); los dos críticos de zip se prorrogaron al 2027-02-07
+#   (VIC-217, decisión de la persona). Se corrigen en VIC-126 (npm, parche y
+#   menores) y VIC-147 (crates de Rust y npm con versión mayor o sin arreglo),
+#   salvo los de zip, que se van con el actualizador (VIC-216).
+# - Sin prefijo: avisos que aparecieron en `main` después del 2026-12-12 sobre
+#   dependencias que ya estaban (VIC-217, decisión de la persona). Caducan el
+#   2027-02-07; cada motivo dice por qué no se alcanza y dónde se corrige.
 #
 # La CI usa la versión de `main`, no la del PR. Cambiar este fichero es R2.
 
@@ -133,7 +139,7 @@ reason = "Heredado: serde_json 1.0.151 (Cargo). Se corrige en VIC-147."
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0717"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: tao 0.37.1 (Cargo), lo trae tauri. Solo se alcanza en Linux y BSD con X11, si no se puede abrir el display, y la app solo se compila para Windows. Se sube a tao 0.37.2 cuando haya cargo (VIC-158), con VIC-216 o VIC-147."
+reason = "tao 0.37.1 (Cargo), lo trae tauri. Solo se alcanza en Linux y BSD con X11, si no se puede abrir el display, y hoy la app solo se empaqueta y se distribuye para Windows (app-windows.yml); en Linux, la CI solo compila y corre los tests de Rust. Si se publica para Linux antes, esta excepción deja de valer. Se sube a tao 0.37.2 cuando haya cargo (VIC-158), con VIC-216 o VIC-147."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0386"
@@ -153,32 +159,32 @@ reason = "Heredado: webpki-root-certs 1.0.9 (Cargo). Se corrige en VIC-147."
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0367"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater. La app no lo llama y, aunque el webview tiene permiso para hacerlo, con la pubkey vacía (tauri.conf.json) la firma falla en download() antes de que install() descomprima. Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0368"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater. La app no lo llama y, aunque el webview tiene permiso para hacerlo, con la pubkey vacía (tauri.conf.json) la firma falla en download() antes de que install() descomprima. Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0369"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.1); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
+reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.1); solo lo trae tauri-plugin-updater. La app no lo llama y, aunque el webview tiene permiso para hacerlo, con la pubkey vacía (tauri.conf.json) la firma falla en download() antes de que install() descomprima. Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0429"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater. La app no lo llama y, aunque el webview tiene permiso para hacerlo, con la pubkey vacía (tauri.conf.json) la firma falla en download() antes de que install() descomprima. Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0545"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
+reason = "Heredado: zip 4.6.1 (Cargo); solo lo trae tauri-plugin-updater. La app no lo llama y, aunque el webview tiene permiso para hacerlo, con la pubkey vacía (tauri.conf.json) la firma falla en download() antes de que install() descomprima. Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0548"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.4); solo lo trae tauri-plugin-updater, al que la app no llama y que no puede verificar firmas (pubkey vacía en tauri.conf.json). Se corrige en VIC-216."
+reason = "Heredado: zip 4.6.1 (Cargo), crítico (CVSS 9.4); solo lo trae tauri-plugin-updater. La app no lo llama y, aunque el webview tiene permiso para hacerlo, con la pubkey vacía (tauri.conf.json) la firma falla en download() antes de que install() descomprima. Se corrige en VIC-216."
 
 [[IgnoredVulns]]
 id = "GHSA-2xp8-p559-r942"
@@ -313,32 +319,32 @@ reason = "Heredado: dompurify 3.2.7 (npm). Se corrige en VIC-147; copia propia d
 [[IgnoredVulns]]
 id = "GHSA-42h4-gpjh-8xhf"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
+reason = "domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-5pwf-qwq7-cwxj"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
+reason = "domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-67qx-9g9r-35qr"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
+reason = "domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-f3vc-4w2g-4762"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
+reason = "domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-pvqx-4ghw-x6gp"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
+reason = "domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-qx47-vpjg-465w"
 ignoreUntil = 2027-02-07T00:00:00Z
-reason = "Heredado: domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
+reason = "domutils 3.2.2 (npm), lo traen svgo 4.1.0 (css-select) y beasties (@angular/build). En la app, svgo pasa a css-select su propio adaptador y no llama a domutils; beasties solo corre al compilar. Se corrige en VIC-147."
 
 [[IgnoredVulns]]
 id = "GHSA-mc5p-3gj7-h877"
