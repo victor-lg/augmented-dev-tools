@@ -1,7 +1,7 @@
 ---
 id: SPEC-CSP-001
 titulo: Política de seguridad de contenido (CSP) de la ventana de la app
-estado: en-revision
+estado: aprobada
 version: 0.1
 riesgo: R2
 sustituye: null
