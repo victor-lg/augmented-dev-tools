@@ -3,12 +3,13 @@
 //! Leen `src-tauri/tauri.conf.json` y el `index.html` de la compilación de
 //! producción de Angular (`build.frontendDist`).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use serde_json::Value;
 
-type Politica = BTreeMap<String, Vec<String>>;
+/// Directiva → conjunto de fuentes. En CSP el orden de las fuentes no cuenta.
+type Politica = BTreeMap<String, BTreeSet<String>>;
 
 fn raiz_tauri() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -26,7 +27,7 @@ fn seguridad() -> Value {
 }
 
 /// Convierte una política de Tauri (cadena u objeto de directivas) en un mapa
-/// directiva → fuentes, en el orden en que aparecen.
+/// directiva → conjunto de fuentes.
 fn politica(valor: &Value) -> Politica {
     let mut mapa = Politica::new();
     match valor {
@@ -61,12 +62,13 @@ fn csp() -> Politica {
     politica(&seguridad()["csp"])
 }
 
-fn fuentes<'a>(p: &'a Politica, directiva: &str) -> &'a [String] {
+fn fuentes(p: &Politica, directiva: &str) -> BTreeSet<String> {
     p.get(directiva)
         .unwrap_or_else(|| panic!("la CSP no tiene la directiva {directiva}"))
+        .clone()
 }
 
-fn lista(fuentes: &[&str]) -> Vec<String> {
+fn conjunto(fuentes: &[&str]) -> BTreeSet<String> {
     fuentes.iter().map(|f| f.to_string()).collect()
 }
 
@@ -98,11 +100,11 @@ fn la_csp_existe_y_solo_tiene_las_directivas_de_la_spec() {
     assert!(!vacia, "app.security.csp es null o está vacía: {valor}");
 
     let p = politica(&valor);
-    assert_eq!(fuentes(&p, "default-src"), lista(&["'self'"]));
-    assert_eq!(fuentes(&p, "object-src"), lista(&["'none'"]));
-    assert_eq!(fuentes(&p, "frame-src"), lista(&["'none'"]));
-    assert_eq!(fuentes(&p, "base-uri"), lista(&["'self'"]));
-    assert_eq!(fuentes(&p, "form-action"), lista(&["'none'"]));
+    assert_eq!(fuentes(&p, "default-src"), conjunto(&["'self'"]));
+    assert_eq!(fuentes(&p, "object-src"), conjunto(&["'none'"]));
+    assert_eq!(fuentes(&p, "frame-src"), conjunto(&["'none'"]));
+    assert_eq!(fuentes(&p, "base-uri"), conjunto(&["'self'"]));
+    assert_eq!(fuentes(&p, "form-action"), conjunto(&["'none'"]));
 
     let nombres: Vec<&str> = p.keys().map(String::as_str).collect();
     assert_eq!(nombres, DIRECTIVAS, "la CSP tiene directivas que no fija la spec");
@@ -143,11 +145,11 @@ fn script_src_solo_permite_los_ficheros_de_la_app() {
 #[test]
 fn las_demas_directivas_tienen_exactamente_sus_fuentes() {
     let p = csp();
-    assert_eq!(fuentes(&p, "worker-src"), lista(&["'self'"]));
-    assert_eq!(fuentes(&p, "style-src"), lista(&["'self'", "'unsafe-inline'"]));
-    assert_eq!(fuentes(&p, "img-src"), lista(&["'self'", "data:", "blob:"]));
-    assert_eq!(fuentes(&p, "connect-src"), lista(&CONNECT_SRC));
-    assert_eq!(fuentes(&p, "font-src"), lista(&["'self'"]));
+    assert_eq!(fuentes(&p, "worker-src"), conjunto(&["'self'"]));
+    assert_eq!(fuentes(&p, "style-src"), conjunto(&["'self'", "'unsafe-inline'"]));
+    assert_eq!(fuentes(&p, "img-src"), conjunto(&["'self'", "data:", "blob:"]));
+    assert_eq!(fuentes(&p, "connect-src"), conjunto(&CONNECT_SRC));
+    assert_eq!(fuentes(&p, "font-src"), conjunto(&["'self'"]));
 }
 
 /// Si la fuente apunta al host `localhost` (no a `ipc.localhost`).
@@ -167,11 +169,11 @@ fn dev_csp_solo_anade_el_servidor_de_desarrollo() {
     esperada
         .get_mut("connect-src")
         .expect("la CSP no tiene connect-src")
-        .push("ws://localhost:4200".to_string());
+        .insert("ws://localhost:4200".to_string());
     assert_eq!(dev, esperada, "devCsp no es la CSP más ws://localhost:4200 en connect-src");
 
-    for (directiva, lista) in &p {
-        for fuente in lista {
+    for (directiva, de_la_directiva) in &p {
+        for fuente in de_la_directiva {
             assert!(!es_localhost(fuente), "la CSP compilada contiene {fuente} en {directiva}");
         }
     }
